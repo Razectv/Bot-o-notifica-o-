@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Postar no Canal | Booyah VIP Store</title>
+  <style>
+    :root {
+      --bg: #07080d;
+      --surface: #0f121b;
+      --surface-2: #171d2c;
+      --border: #252f45;
+      --orange: #ff8a00;
+      --gold: #ffd000;
+      --cyan: #00f0ff;
+      --green: #00ff88;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255, 138, 0, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(0, 240, 255, 0.09), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+      padding-bottom: 70px;
+    }
+
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: var(--surface);
+      border: 1px solid rgba(255, 138, 0, 0.35);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .header h1 {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--cyan);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .control {
+      width: 100%;
+      background: #080a10;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .control:focus {
+      border-color: var(--orange);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    button {
+      border: none;
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-orange {
+      background: linear-gradient(90deg, var(--orange), var(--gold));
+      color: #08090d;
+    }
+
+    .btn-cyan {
+      background: rgba(0, 240, 255, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+    }
+
+    .btn-green {
+      background: linear-gradient(90deg, var(--green), #00d4ff);
+      color: #041214;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .btn-dark {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .timer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #080a10;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+
+    .timer-num {
+      font-family: monospace;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .banner-preview-wrap {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 138, 0, 0.55);
+      background: #0b0e17;
+    }
+
+    .msg-box {
+      background: #080a10;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      white-space: pre-line;
+      color: #e2e8f0;
+    }
+
+    .toast {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--green);
+      font-weight: 700;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📢 Notificações para o Canal do WhatsApp</h1>
+      <p>Gere o card e o texto com o link da sua loja, baixe a imagem e cole o texto no seu Canal.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">1. Produto e Intervalo (5 min)</div>
+
+      <div class="form-group">
+        <label>Escolha o Produto / Plano</label>
+        <select id="itemSelect" class="control" onchange="generateNotification()"></select>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-orange" onclick="generateNotification()">🎲 Gerar Nova</button>
+        <button class="btn-cyan" id="timerToggleBtn" onclick="toggleAutoTimer()">⏱️ Timer 5 Min</button>
+      </div>
+
+      <div class="timer-bar">
+        <span id="timerStatus" style="font-size:12px; color:var(--muted);">Timer desligado</span>
+        <span class="timer-num" id="timerDisplay">05:00</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">2. Card e Texto para Colar no Canal</div>
+
+      <div class="banner-preview-wrap">
+        <canvas id="promoCanvas" width="800" height="420"></canvas>
+        <button class="btn-dark" onclick="downloadBanner()">⬇️ Baixar Imagem do Card</button>
+        <div class="toast" id="imgFeedback"></div>
+      </div>
+
+      <div class="msg-box" id="notificationText"></div>
+
+      <button class="btn-green" onclick="copyNotification()">📋 Copiar Texto para o Canal</button>
+      <div class="toast" id="copyFeedback"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // COLOQUE AQUI O LINK DA SUA LOJA
+    // =========================================================================
+    const STORE_LINK = "https://seusite.com.br";
+
+    const NOTIFICATION_ITEMS = [
+      { label: "Painel Android - 1 Dia", price: "R$ 15,00", tag: "ANDROID" },
+      { label: "Painel Android - 7 Dias", price: "R$ 30,00", tag: "ANDROID" },
+      { label: "Painel Android - 30 Dias", price: "R$ 50,00", tag: "ANDROID" },
+      { label: "Painel Android External - 7 Dias", price: "R$ 30,00", tag: "ANDROID" },
+      { label: "Proxy Menu Android - 1 Dia", price: "R$ 15,00", tag: "ANDROID" },
+      { label: "Remote Android Bypass - 30 Dias", price: "R$ 50,00", tag: "ANDROID" },
+      { label: "Aimbot com Holograma - 7 Dias", price: "R$ 30,00", tag: "ANDROID" },
+      { label: "Holograma Android - 1 Dia", price: "R$ 15,00", tag: "ANDROID" },
+      { label: "Painel iOS Rage - 7 Dias", price: "R$ 30,00", tag: "iOS" },
+      { label: "Painel iOS Safe - 30 Dias", price: "R$ 50,00", tag: "iOS" },
+      { label: "HS iOS External - 1 Dia", price: "R$ 15,00", tag: "iOS" },
+      { label: "Remote iOS Bypass - 7 Dias", price: "R$ 30,00", tag: "iOS" },
+      { label: "Holograma iOS - 30 Dias", price: "R$ 50,00", tag: "iOS" },
+      { label: "Contas Guest - Unidade", price: "R$ 15,00", tag: "FREE FIRE" },
+      { label: "Textura Skins - Acesso", price: "R$ 15,00", tag: "FREE FIRE" },
+      { label: "Reset Key - 1x Reset", price: "R$ 15,00", tag: "FREE FIRE" }
+    ];
+
+    let timerInterval = null;
+    let secondsLeft = 300;
+    let timerRunning = false;
+
+    function populateSelect() {
+      const select = document.getElementById("itemSelect");
+      select.innerHTML = `<option value="random">🎲 Aleatório (rotacionar catálogo)</option>` +
+        NOTIFICATION_ITEMS.map((item, idx) =>
+          `<option value="${idx}">${item.tag} — ${item.label} (${item.price})</option>`
+        ).join("");
+    }
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawBanner(item) {
+      const canvas = document.getElementById("promoCanvas");
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext("2d");
+
+      // Fundo escuro gamer
+      const grad = ctx.createLinearGradient(0, 0, 800, 420);
+      grad.addColorStop(0, "#101522");
+      grad.addColorStop(0.55, "#090c14");
+      grad.addColorStop(1, "#261403");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 800, 420);
+
+      // Linhas decorativas neon no fundo
+      ctx.strokeStyle = "rgba(255, 138, 0, 0.14)";
+      ctx.lineWidth = 2;
+      for (let i = 40; i < 800; i += 60) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i, 420);
+        ctx.stroke();
+      }
+
+      // Borda externa
+      ctx.strokeStyle = "#ff8a00";
+      ctx.lineWidth = 5;
+      drawRoundedRect(ctx, 10, 10, 780, 400, 18);
+      ctx.stroke();
+
+      // Badge COMPRA APROVADA
+      ctx.fillStyle = "rgba(0, 255, 136, 0.16)";
+      drawRoundedRect(ctx, 38, 36, 265, 38, 8);
+      ctx.fill();
+      ctx.fillStyle = "#00ff88";
+      ctx.font = "bold 17px Arial, sans-serif";
+      ctx.fillText("COMPRA APROVADA", 54, 61);
+
+      // Badge Plataforma
+      const tagColor = item.tag === "iOS" ? "#00f0ff" : item.tag === "ANDROID" ? "#00ff88" : "#ffd000";
+      ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
+      drawRoundedRect(ctx, 320, 36, 220, 38, 8);
+      ctx.fill();
+      ctx.fillStyle = tagColor;
+      ctx.font = "bold 17px Arial, sans-serif";
+      ctx.fillText("SISTEMA: " + item.tag, 336, 61);
+
+      // Título do produto
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 36px Arial, sans-serif";
+      ctx.fillText(item.label.toUpperCase(), 38, 142, 720);
+
+      // Preço em destaque
+      ctx.fillStyle = "#ffd000";
+      ctx.font = "bold 46px Arial, sans-serif";
+      ctx.fillText("VALOR: " + item.price, 38, 218, 720);
+
+      // Caixa do link da loja
+      ctx.fillStyle = "rgba(255, 138, 0, 0.12)";
+      drawRoundedRect(ctx, 38, 265, 724, 105, 12);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255, 138, 0, 0.45)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "bold 18px Arial, sans-serif";
+      ctx.fillText("GARANTA O SEU ACESSO EM:", 58, 302);
+
+      ctx.fillStyle = "#ff8a00";
+      ctx.font = "bold 24px monospace";
+      ctx.fillText(STORE_LINK, 58, 342, 680);
+    }
+
+    function generateNotification() {
+      const selVal = document.getElementById("itemSelect").value;
+      const item = selVal === "random"
+        ? NOTIFICATION_ITEMS[Math.floor(Math.random() * NOTIFICATION_ITEMS.length)]
+        : NOTIFICATION_ITEMS[Number(selVal)];
+
+      const text = [
+        "✅ *COMPRA APROVADA!*",
+        "",
+        `🛒 *Produto:* ${item.label}`,
+        `💰 *Valor:* ${item.price}`,
+        "",
+        "⚡ *Pagamento confirmado e entrega realizada!*",
+        "",
+        "🛍️ *Garanta o seu também:*",
+        STORE_LINK,
+        "",
+        "❤️ *Obrigado pela preferência!*"
+      ].join("\n");
+
+      document.getElementById("notificationText").innerText = text;
+      document.getElementById("copyFeedback").innerText = "";
+      document.getElementById("imgFeedback").innerText = "";
+      drawBanner(item);
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+      const secs = String(secondsLeft % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").innerText = `${mins}:${secs}`;
+    }
+
+    function toggleAutoTimer() {
+      const btn = document.getElementById("timerToggleBtn");
+      const status = document.getElementById("timerStatus");
+
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        btn.innerText = "⏱️ Timer 5 Min";
+        status.innerText = "Timer pausado";
+        return;
+      }
+
+      timerRunning = true;
+      btn.innerText = "⏸️ Pausar";
+      status.innerText = "Contagem de 5 min ativa";
+
+      timerInterval = setInterval(() => {
+        secondsLeft--;
+        if (secondsLeft <= 0) {
+          secondsLeft = 300;
+          generateNotification();
+          status.innerText = "Nova postagem pronta! (" + new Date().toLocaleTimeString("pt-BR") + ")";
+        }
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function copyNotification() {
+      const text = document.getElementById("notificationText").innerText;
+      const feedback = document.getElementById("copyFeedback");
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          feedback.innerText = "✓ Texto copiado! Agora cole no seu Canal.";
+        }).catch(() => fallbackCopy(text, feedback));
+      } else {
+        fallbackCopy(text, feedback);
+      }
+    }
+
+    function fallbackCopy(text, feedback) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      feedback.innerText = "✓ Texto copiado! Agora cole no seu Canal.";
+    }
+
+    function downloadBanner() {
+      const canvas = document.getElementById("promoCanvas");
+      const feedback = document.getElementById("imgFeedback");
+
+      try {
+        const dataUrl = canvas.toDataURL("image/png");
+        const link = document.createElement("a");
+        link.download = "notificacao-canal.png";
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        feedback.innerText = "✓ Imagem gerada! Se o editor bloquear o download, abra no navegador do celular.";
+      } catch (e) {
+        feedback.innerText = "⚠️ Este editor bloqueou o download direto. Abra o arquivo HTML no Chrome/Safari para baixar.";
+      }
+    }
+
+    populateSelect();
+    generateNotification();
+    updateTimerDisplay();
+  </script>
+</body>
+</html>
