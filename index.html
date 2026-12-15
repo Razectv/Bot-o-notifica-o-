@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Postar no Canal | Booyah VIP Store</title>
+  <title>Compartilhar no WhatsApp | Booyah VIP Store</title>
   <style>
     :root {
       --bg: #07080d;
@@ -14,6 +14,7 @@
       --gold: #ffd000;
       --cyan: #00f0ff;
       --green: #00ff88;
+      --whatsapp: #25d366;
       --text: #f8fafc;
       --muted: #94a3b8;
       --radius: 16px;
@@ -118,7 +119,7 @@
     button {
       border: none;
       border-radius: 11px;
-      padding: 12px 14px;
+      padding: 13px 14px;
       font-weight: 800;
       font-size: 13px;
       cursor: pointer;
@@ -140,11 +141,12 @@
       border: 1px solid rgba(0, 240, 255, 0.4);
     }
 
-    .btn-green {
-      background: linear-gradient(90deg, var(--green), #00d4ff);
-      color: #041214;
+    .btn-whatsapp {
+      background: linear-gradient(90deg, var(--whatsapp), #1ee86c);
+      color: #04150a;
       width: 100%;
       margin-top: 10px;
+      box-shadow: 0 0 18px rgba(37, 211, 102, 0.3);
     }
 
     .btn-dark {
@@ -212,12 +214,12 @@
 <body>
   <div class="container">
     <div class="header">
-      <h1>📢 Notificações para o Canal do WhatsApp</h1>
-      <p>Gere o card e o texto com o link da sua loja, baixe a imagem e cole o texto no seu Canal.</p>
+      <h1>📲 Compartilhar Card no WhatsApp</h1>
+      <p>Gere o card com o link da sua loja e abra direto no compartilhamento para enviar no seu Canal.</p>
     </div>
 
     <div class="panel">
-      <div class="panel-title">1. Produto e Intervalo (5 min)</div>
+      <div class="panel-title">1. Produto e Timer</div>
 
       <div class="form-group">
         <label>Escolha o Produto / Plano</label>
@@ -236,17 +238,20 @@
     </div>
 
     <div class="panel">
-      <div class="panel-title">2. Card e Texto para Colar no Canal</div>
+      <div class="panel-title">2. Card e Texto</div>
 
       <div class="banner-preview-wrap">
         <canvas id="promoCanvas" width="800" height="420"></canvas>
-        <button class="btn-dark" onclick="downloadBanner()">⬇️ Baixar Imagem do Card</button>
-        <div class="toast" id="imgFeedback"></div>
+        <button class="btn-whatsapp" onclick="shareCardDirect()">
+          📤 Compartilhar Imagem no WhatsApp
+        </button>
+        <button class="btn-dark" onclick="downloadBanner()">⬇️ Baixar PNG</button>
+        <div class="toast" id="shareFeedback"></div>
       </div>
 
       <div class="msg-box" id="notificationText"></div>
 
-      <button class="btn-green" onclick="copyNotification()">📋 Copiar Texto para o Canal</button>
+      <button class="btn-dark" onclick="copyNotification()">📋 Copiar Texto</button>
       <div class="toast" id="copyFeedback"></div>
     </div>
   </div>
@@ -255,7 +260,7 @@
     // =========================================================================
     // COLOQUE AQUI O LINK DA SUA LOJA
     // =========================================================================
-    const STORE_LINK = "https://seusite.com.br";
+    const STORE_LINK = "https://razectv.github.io/Loja-Xit/";
 
     const NOTIFICATION_ITEMS = [
       { label: "Painel Android - 1 Dia", price: "R$ 15,00", tag: "ANDROID" },
@@ -303,7 +308,6 @@
       if (!canvas || !canvas.getContext) return;
       const ctx = canvas.getContext("2d");
 
-      // Fundo escuro gamer
       const grad = ctx.createLinearGradient(0, 0, 800, 420);
       grad.addColorStop(0, "#101522");
       grad.addColorStop(0.55, "#090c14");
@@ -311,7 +315,6 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 800, 420);
 
-      // Linhas decorativas neon no fundo
       ctx.strokeStyle = "rgba(255, 138, 0, 0.14)";
       ctx.lineWidth = 2;
       for (let i = 40; i < 800; i += 60) {
@@ -321,13 +324,11 @@
         ctx.stroke();
       }
 
-      // Borda externa
       ctx.strokeStyle = "#ff8a00";
       ctx.lineWidth = 5;
       drawRoundedRect(ctx, 10, 10, 780, 400, 18);
       ctx.stroke();
 
-      // Badge COMPRA APROVADA
       ctx.fillStyle = "rgba(0, 255, 136, 0.16)";
       drawRoundedRect(ctx, 38, 36, 265, 38, 8);
       ctx.fill();
@@ -335,7 +336,6 @@
       ctx.font = "bold 17px Arial, sans-serif";
       ctx.fillText("COMPRA APROVADA", 54, 61);
 
-      // Badge Plataforma
       const tagColor = item.tag === "iOS" ? "#00f0ff" : item.tag === "ANDROID" ? "#00ff88" : "#ffd000";
       ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
       drawRoundedRect(ctx, 320, 36, 220, 38, 8);
@@ -344,17 +344,14 @@
       ctx.font = "bold 17px Arial, sans-serif";
       ctx.fillText("SISTEMA: " + item.tag, 336, 61);
 
-      // Título do produto
       ctx.fillStyle = "#ffffff";
       ctx.font = "bold 36px Arial, sans-serif";
       ctx.fillText(item.label.toUpperCase(), 38, 142, 720);
 
-      // Preço em destaque
       ctx.fillStyle = "#ffd000";
       ctx.font = "bold 46px Arial, sans-serif";
       ctx.fillText("VALOR: " + item.price, 38, 218, 720);
 
-      // Caixa do link da loja
       ctx.fillStyle = "rgba(255, 138, 0, 0.12)";
       drawRoundedRect(ctx, 38, 265, 724, 105, 12);
       ctx.fill();
@@ -393,7 +390,7 @@
 
       document.getElementById("notificationText").innerText = text;
       document.getElementById("copyFeedback").innerText = "";
-      document.getElementById("imgFeedback").innerText = "";
+      document.getElementById("shareFeedback").innerText = "";
       drawBanner(item);
     }
 
@@ -436,7 +433,7 @@
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => {
-          feedback.innerText = "✓ Texto copiado! Agora cole no seu Canal.";
+          feedback.innerText = "✓ Texto copiado!";
         }).catch(() => fallbackCopy(text, feedback));
       } else {
         fallbackCopy(text, feedback);
@@ -450,12 +447,46 @@
       ta.select();
       document.execCommand("copy");
       document.body.removeChild(ta);
-      feedback.innerText = "✓ Texto copiado! Agora cole no seu Canal.";
+      feedback.innerText = "✓ Texto copiado!";
+    }
+
+    async function shareCardDirect() {
+      const canvas = document.getElementById("promoCanvas");
+      const text = document.getElementById("notificationText").innerText;
+      const feedback = document.getElementById("shareFeedback");
+
+      try {
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+        if (!blob) throw new Error("Falha ao gerar imagem");
+
+        const file = new File([blob], "notificacao-venda.png", { type: "image/png" });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            text: text
+          });
+          feedback.innerText = "✓ Menu de compartilhamento aberto!";
+          return;
+        }
+
+        downloadBanner();
+        copyNotification();
+        feedback.innerText = "⚠️ Compartilhamento direto indisponível aqui: imagem baixada e texto copiado.";
+      } catch (err) {
+        if (err && err.name === "AbortError") {
+          feedback.innerText = "Compartilhamento cancelado.";
+          return;
+        }
+        downloadBanner();
+        copyNotification();
+        feedback.innerText = "⚠️ Abra no navegador do celular (HTTPS) para abrir o compartilhar direto.";
+      }
     }
 
     function downloadBanner() {
       const canvas = document.getElementById("promoCanvas");
-      const feedback = document.getElementById("imgFeedback");
+      const feedback = document.getElementById("shareFeedback");
 
       try {
         const dataUrl = canvas.toDataURL("image/png");
@@ -465,9 +496,9 @@
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-        feedback.innerText = "✓ Imagem gerada! Se o editor bloquear o download, abra no navegador do celular.";
+        feedback.innerText = "✓ Imagem PNG salva!";
       } catch (e) {
-        feedback.innerText = "⚠️ Este editor bloqueou o download direto. Abra o arquivo HTML no Chrome/Safari para baixar.";
+        feedback.innerText = "⚠️ Não foi possível baixar neste editor.";
       }
     }
 
