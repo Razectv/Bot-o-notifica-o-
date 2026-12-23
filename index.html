@@ -157,20 +157,6 @@
     }
     .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .btn-cyan {
-      width: 100%;
-      padding: 12px;
-      border-radius: 11px;
-      border: none;
-      background: linear-gradient(90deg, var(--cyan), #38bdf8);
-      color: #05111a;
-      font-weight: 900;
-      font-size: 13px;
-      cursor: pointer;
-      margin-bottom: 8px;
-    }
-    .btn-cyan:disabled { opacity: 0.55; cursor: not-allowed; }
-
     .btn-secondary {
       padding: 9px 12px;
       border-radius: 10px;
@@ -254,21 +240,6 @@
     .toggle-btn { padding: 7px 11px; border-radius: 8px; font-size: 11px; font-weight: 900; cursor: pointer; border: none; }
     .on { background: rgba(0,255,136,0.16); color: var(--green); border: 1px solid rgba(0,255,136,0.45); }
     .off { background: rgba(255,71,87,0.16); color: var(--red); border: 1px solid rgba(255,71,87,0.45); }
-
-    details.gh-box {
-      background: #080a10;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 10px 12px;
-      margin-top: 4px;
-    }
-    details.gh-box summary {
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--muted);
-    }
-    details.gh-box[open] summary { margin-bottom: 10px; color: var(--cyan); }
 
     .msg { font-size: 12px; font-weight: 700; margin-top: 8px; min-height: 16px; white-space: pre-line; }
     .msg.ok { color: var(--green); }
@@ -453,28 +424,28 @@
         </div>
       </div>
 
-      <!-- ABA 3: DOWNLOADS -->
+      <!-- ABA 3: DOWNLOADS POR LINK (DRIVE / HOSPEDAGEM) -->
       <div class="panel-section" id="tab-downloads">
         <div class="card">
           <div class="card-title">
-            <span id="dlFormHeading">📥 Publicar Arquivo de Download</span>
+            <span id="dlFormHeading">📥 Adicionar Painel para Download</span>
             <button type="button" class="btn-secondary" id="resetDlBtn">Limpar</button>
           </div>
 
           <input type="hidden" id="dlId" />
 
           <div class="form-group">
-            <label>Nome na loja (opcional — se vazio, usa o nome do arquivo)</label>
-            <input type="text" id="dlName" class="form-control" placeholder="Ex: Painel Android VIP" />
+            <label>Nome do Painel / Arquivo</label>
+            <input type="text" id="dlName" class="form-control" placeholder="Ex: Amazon iOS IPA / Painel Android VIP" />
           </div>
 
           <div class="row-2">
             <div class="form-group">
               <label>Plataforma</label>
               <select id="dlPlatform" class="form-control">
-                <option value="android">Android</option>
-                <option value="ios">iOS</option>
-                <option value="ff">Free Fire</option>
+                <option value="android">🤖 Android</option>
+                <option value="ios">🍎 iOS</option>
+                <option value="ff">🎯 Free Fire</option>
               </select>
             </div>
             <div class="form-group">
@@ -484,49 +455,16 @@
           </div>
 
           <div class="form-group">
-            <label>Arquivo pequeno (~2 MB: .apk, .zip, .ipa)</label>
-            <input type="file" id="dlFileInput" class="form-control" />
+            <label>Link do Google Drive / Download</label>
+            <input type="url" id="dlUrlInput" class="form-control" placeholder="https://drive.google.com/file/d/..." />
           </div>
 
-          <button type="button" class="btn-cyan" id="compileUploadBtn">🚀 Enviar Arquivo e Publicar na Loja</button>
+          <div class="form-group">
+            <label>Descrição curta (opcional)</label>
+            <textarea id="dlDesc" class="form-control" style="min-height:60px;" placeholder="Ex: Instale antes de comprar a key. Exige ativação no login."></textarea>
+          </div>
 
-          <details class="gh-box" id="ghDetails">
-            <summary>⚙️ Conexão GitHub (configura 1 vez) / Link manual</summary>
-            <div class="row-2">
-              <div class="form-group">
-                <label>Usuário / Org GitHub</label>
-                <input type="text" id="ghOwner" class="form-control" placeholder="ex: cezaraugusto" />
-              </div>
-              <div class="form-group">
-                <label>Repositório</label>
-                <input type="text" id="ghRepo" class="form-control" placeholder="ex: FFMAX-Hologram-APK" />
-              </div>
-            </div>
-            <div class="row-2">
-              <div class="form-group">
-                <label>Branch</label>
-                <input type="text" id="ghBranch" class="form-control" value="main" />
-              </div>
-              <div class="form-group">
-                <label>Pasta no repo</label>
-                <input type="text" id="ghFolder" class="form-control" value="downloads" />
-              </div>
-            </div>
-            <div class="form-group">
-              <label>Token GitHub (fica só neste celular)</label>
-              <input type="password" id="ghToken" class="form-control" placeholder="github_pat_..." />
-            </div>
-            <div class="form-group">
-              <label>Descrição curta (opcional)</label>
-              <textarea id="dlDesc" class="form-control" style="min-height:58px;" placeholder="Ex: Instale antes e ative com sua key."></textarea>
-            </div>
-            <div class="form-group">
-              <label>Link direto (se já estiver hospedado)</label>
-              <input type="url" id="dlUrlInput" class="form-control" placeholder="https://..." />
-            </div>
-            <button type="button" class="btn-secondary" id="saveDownloadBtn" style="width:100%;">💾 Salvar Link / Dados Manualmente</button>
-          </details>
-
+          <button type="button" class="btn-primary" id="saveDownloadBtn">💾 Publicar Download na Loja</button>
           <div class="msg" id="dlMsg"></div>
         </div>
 
@@ -574,8 +512,6 @@
     import { getDatabase, ref, set, remove, onValue } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
 
     const ADMIN_PIN = "260619";
-    // Se quiser deixar fixo de vez sem preencher na tela, coloque aqui:
-    const FIXED_GH = { owner: "", repo: "", branch: "main", folder: "downloads" };
 
     const firebaseConfig = {
       apiKey: "AIzaSyD4rUtYNR3gfZJtED8fbNTtKWgugM04y0Q",
@@ -623,86 +559,6 @@
     function switchTab(name) {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
       document.querySelectorAll(".panel-section").forEach(s => s.classList.toggle("active", s.id === "tab-" + name));
-    }
-
-    // GITHUB LOCAL
-    function loadGhInputs() {
-      try {
-        const saved = JSON.parse(localStorage.getItem("booyah_gh_cfg") || "{}");
-        document.getElementById("ghOwner").value = saved.owner || FIXED_GH.owner || "";
-        document.getElementById("ghRepo").value = saved.repo || FIXED_GH.repo || "";
-        document.getElementById("ghBranch").value = saved.branch || FIXED_GH.branch || "main";
-        document.getElementById("ghFolder").value = saved.folder || FIXED_GH.folder || "downloads";
-        document.getElementById("ghToken").value = saved.token || "";
-      } catch {}
-    }
-
-    function getGhConfig() {
-      let saved = {};
-      try { saved = JSON.parse(localStorage.getItem("booyah_gh_cfg") || "{}"); } catch {}
-      const cfg = {
-        owner: (document.getElementById("ghOwner").value || saved.owner || FIXED_GH.owner || "").trim(),
-        repo: (document.getElementById("ghRepo").value || saved.repo || FIXED_GH.repo || "").trim(),
-        branch: (document.getElementById("ghBranch").value || saved.branch || FIXED_GH.branch || "main").trim(),
-        folder: (document.getElementById("ghFolder").value || saved.folder || FIXED_GH.folder || "downloads").trim().replace(/^\/|\/$/g, ""),
-        token: (document.getElementById("ghToken").value || saved.token || "").trim()
-      };
-      try { localStorage.setItem("booyah_gh_cfg", JSON.stringify(cfg)); } catch {}
-      return cfg;
-    }
-
-    function fileToBase64(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const result = String(reader.result || "");
-          const idx = result.indexOf(",");
-          resolve(idx >= 0 ? result.slice(idx + 1) : result);
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function uploadFileToGitHub(file, cfg) {
-      if (!cfg.owner || !cfg.repo || !cfg.token) {
-        document.getElementById("ghDetails").open = true;
-        throw new Error("Abra 'Conexão GitHub' e preencha usuário, repo e token uma vez.");
-      }
-      const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-      const path = `${cfg.folder}/${cleanName}`;
-      const apiBase = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${path}`;
-      const headers = {
-        "Authorization": `Bearer ${cfg.token}`,
-        "Accept": "application/vnd.github+json",
-        "Content-Type": "application/json"
-      };
-
-      let sha = undefined;
-      const checkRes = await fetch(`${apiBase}?ref=${encodeURIComponent(cfg.branch)}`, { headers });
-      if (checkRes.ok) {
-        const existing = await checkRes.json();
-        sha = existing.sha;
-      }
-
-      const contentBase64 = await fileToBase64(file);
-      const putRes = await fetch(apiBase, {
-        method: "PUT",
-        headers,
-        body: JSON.stringify({
-          message: `upload ${cleanName} via BOOYAH VIP ADMIN`,
-          content: contentBase64,
-          branch: cfg.branch,
-          ...(sha ? { sha } : {})
-        })
-      });
-
-      if (!putRes.ok) {
-        const errData = await putRes.json().catch(() => ({}));
-        throw new Error(errData.message || `Falha no GitHub (${putRes.status})`);
-      }
-
-      return `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/${path}`;
     }
 
     // PRODUTOS
@@ -875,14 +731,13 @@
 
     // DOWNLOADS
     function resetDlForm() {
-      document.getElementById("dlFormHeading").innerText = "📥 Publicar Arquivo de Download";
+      document.getElementById("dlFormHeading").innerText = "📥 Adicionar Painel para Download";
       document.getElementById("dlId").value = "";
       document.getElementById("dlName").value = "";
       document.getElementById("dlPlatform").value = "android";
       document.getElementById("dlVersion").value = "";
       document.getElementById("dlDesc").value = "";
       document.getElementById("dlUrlInput").value = "";
-      document.getElementById("dlFileInput").value = "";
       document.getElementById("dlMsg").innerText = "";
     }
 
@@ -894,7 +749,7 @@
       }
       wrap.innerHTML = DOWNLOADS.map(d => `
         <div class="prod-item">
-          <div class="prod-thumb" style="color:var(--cyan);">APK/ZIP</div>
+          <div class="prod-thumb" style="color:var(--cyan);">LINK</div>
           <div class="prod-info">
             <strong>${d.name}</strong>
             <small>${getPlatformLabel(d.platform)} ${d.version ? "• v" + d.version : ""}<br>${d.url || ""}</small>
@@ -916,7 +771,6 @@
         document.getElementById("dlVersion").value = d.version || "";
         document.getElementById("dlDesc").value = d.description || "";
         document.getElementById("dlUrlInput").value = d.url || "";
-        document.getElementById("ghDetails").open = true;
       }));
 
       wrap.querySelectorAll("[data-dldel]").forEach(b => b.addEventListener("click", async () => {
@@ -926,27 +780,34 @@
       }));
     }
 
-    async function saveDownloadRecord(overrideUrl = "") {
+    async function saveDownloadRecord() {
       const msg = document.getElementById("dlMsg");
-      const file = document.getElementById("dlFileInput").files[0];
-      const name = document.getElementById("dlName").value.trim() || (file ? file.name : "");
-      const url = (overrideUrl || document.getElementById("dlUrlInput").value).trim();
-      if (!name || !url) { msg.className = "msg err"; msg.innerText = "Escolha um arquivo ou cole um link."; return; }
+      const name = document.getElementById("dlName").value.trim();
+      const url = document.getElementById("dlUrlInput").value.trim();
+      if (!name) { msg.className = "msg err"; msg.innerText = "Digite o nome do painel/arquivo."; return; }
+      if (!url) { msg.className = "msg err"; msg.innerText = "Cole o link do Drive ou download."; return; }
+
       const existingId = document.getElementById("dlId").value.trim();
       const id = existingId || slugify(name) || ("dl-" + Date.now());
       const existing = DOWNLOADS.find(x => x.id === existingId);
-      await set(ref(db, "downloads/" + id), {
-        id,
-        name,
-        platform: document.getElementById("dlPlatform").value,
-        version: document.getElementById("dlVersion").value.trim(),
-        order: existing?.order ?? (DOWNLOADS.length + 1),
-        description: document.getElementById("dlDesc").value.trim(),
-        url
-      });
-      msg.className = "msg ok";
-      msg.innerText = "✓ Download publicado na loja!";
-      showToast("✓ Download salvo!");
+
+      try {
+        await set(ref(db, "downloads/" + id), {
+          id,
+          name,
+          platform: document.getElementById("dlPlatform").value,
+          version: document.getElementById("dlVersion").value.trim(),
+          order: existing?.order ?? (DOWNLOADS.length + 1),
+          description: document.getElementById("dlDesc").value.trim(),
+          url
+        });
+        msg.className = "msg ok";
+        msg.innerText = "✓ Download publicado na loja!";
+        showToast("✓ Download salvo!");
+      } catch (e) {
+        msg.className = "msg err";
+        msg.innerText = "Erro: " + e.message;
+      }
     }
 
     // ANÚNCIO
@@ -974,7 +835,6 @@
       document.getElementById("loginView").style.display = "none";
       document.getElementById("adminView").style.display = "block";
       document.getElementById("logoutBtn").style.display = "inline-block";
-      loadGhInputs();
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
@@ -989,31 +849,8 @@
     document.getElementById("resetFormBtn").addEventListener("click", resetForm);
     document.getElementById("saveProductBtn").addEventListener("click", saveProduct);
     document.getElementById("resetDlBtn").addEventListener("click", resetDlForm);
-    document.getElementById("saveDownloadBtn").addEventListener("click", () => saveDownloadRecord());
+    document.getElementById("saveDownloadBtn").addEventListener("click", saveDownloadRecord);
     document.getElementById("saveAnuncioBtn").addEventListener("click", saveAnuncio);
-
-    document.getElementById("compileUploadBtn").addEventListener("click", async () => {
-      const msg = document.getElementById("dlMsg");
-      const btn = document.getElementById("compileUploadBtn");
-      const file = document.getElementById("dlFileInput").files[0];
-      if (!file) { msg.className = "msg err"; msg.innerText = "Selecione um arquivo para enviar."; return; }
-      const cfg = getGhConfig();
-      btn.disabled = true;
-      msg.className = "msg";
-      msg.innerText = "Enviando arquivo...";
-      try {
-        const rawUrl = await uploadFileToGitHub(file, cfg);
-        document.getElementById("dlUrlInput").value = rawUrl;
-        await saveDownloadRecord(rawUrl);
-        msg.className = "msg ok";
-        msg.innerText = "✓ Enviado e publicado na loja!\n" + rawUrl;
-      } catch (e) {
-        msg.className = "msg err";
-        msg.innerText = "Erro: " + e.message;
-      } finally {
-        btn.disabled = false;
-      }
-    });
 
     document.getElementById("planType").addEventListener("change", (e) => {
       const is1 = e.target.value === "1plan";
