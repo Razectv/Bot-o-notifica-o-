@@ -33,7 +33,7 @@
       background-image: radial-gradient(circle at 15% 0%, rgba(255, 138, 0, 0.12), transparent 40%);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 60px;
+      padding-bottom: 64px;
     }
 
     input, select, textarea { font-size: 16px !important; }
@@ -52,12 +52,7 @@
       gap: 10px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 9px; }
     .brand-logo {
       width: 34px;
       height: 34px;
@@ -69,17 +64,11 @@
       display: grid;
       place-items: center;
     }
-
     .brand h1 { font-size: 14.5px; font-weight: 900; color: var(--gold); }
     .brand span { font-size: 10.5px; color: var(--green); font-weight: 700; display: block; }
 
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 14px 12px;
-    }
+    .container { max-width: 920px; margin: 0 auto; padding: 14px 12px; }
 
-    /* LOGIN */
     .login-card {
       max-width: 380px;
       margin: 60px auto;
@@ -89,25 +78,22 @@
       padding: 24px 18px;
       text-align: center;
     }
-
     .login-card h2 { font-size: 19px; font-weight: 900; color: var(--gold); margin-bottom: 6px; }
     .login-card p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
 
-    /* TABS */
     .tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
       margin-bottom: 16px;
     }
-
     .tab-btn {
-      padding: 10px 6px;
+      padding: 10px 4px;
       border-radius: 11px;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--muted);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -117,7 +103,6 @@
       border-color: var(--gold);
     }
 
-    /* FORMS */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -125,7 +110,6 @@
       padding: 14px;
       margin-bottom: 12px;
     }
-
     .card-title {
       font-size: 15px;
       font-weight: 900;
@@ -145,7 +129,6 @@
       color: var(--muted);
       margin-bottom: 5px;
     }
-
     .form-control {
       width: 100%;
       background: #080a10;
@@ -156,7 +139,7 @@
       outline: none;
     }
     .form-control:focus { border-color: var(--orange); }
-    textarea.form-control { resize: vertical; min-height: 78px; line-height: 1.4; }
+    textarea.form-control { resize: vertical; min-height: 76px; line-height: 1.4; }
 
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
@@ -172,7 +155,21 @@
       font-size: 13.5px;
       cursor: pointer;
     }
-    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-cyan {
+      width: 100%;
+      padding: 12px;
+      border-radius: 11px;
+      border: none;
+      background: linear-gradient(90deg, var(--cyan), #38bdf8);
+      color: #05111a;
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    .btn-cyan:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .btn-secondary {
       padding: 9px 12px;
@@ -184,7 +181,6 @@
       font-weight: 800;
       cursor: pointer;
     }
-
     .btn-danger {
       padding: 8px 11px;
       border-radius: 9px;
@@ -208,7 +204,6 @@
     .st-teste { background: rgba(0,240,255,0.14); color: var(--cyan); border: 1px solid rgba(0,240,255,0.4); }
     .st-offline { background: rgba(255,71,87,0.14); color: var(--red); border: 1px solid rgba(255,71,87,0.4); }
 
-    /* PRODUTO LIST */
     .prod-item {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -219,10 +214,9 @@
       gap: 11px;
       align-items: center;
     }
-
     .prod-thumb {
-      width: 64px;
-      height: 64px;
+      width: 60px;
+      height: 60px;
       border-radius: 10px;
       background: #080a10;
       border: 1px solid var(--border);
@@ -236,14 +230,13 @@
       text-align: center;
     }
     .prod-thumb img { width: 100%; height: 100%; object-fit: cover; }
-
     .prod-info { flex: 1; min-width: 0; }
     .prod-info strong { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .prod-info small { font-size: 11px; color: var(--muted); display: block; margin: 2px 0 6px; }
+    .prod-info small { font-size: 11px; color: var(--muted); display: block; margin: 2px 0 6px; word-break: break-all; }
 
     .img-preview-box {
       width: 100%;
-      height: 150px;
+      height: 145px;
       border-radius: 12px;
       border: 1px dashed var(--border);
       background: #080a10;
@@ -258,18 +251,26 @@
     }
     .img-preview-box img { width: 100%; height: 100%; object-fit: cover; }
 
-    .toggle-btn {
-      padding: 7px 11px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 900;
-      cursor: pointer;
-      border: none;
-    }
+    .toggle-btn { padding: 7px 11px; border-radius: 8px; font-size: 11px; font-weight: 900; cursor: pointer; border: none; }
     .on { background: rgba(0,255,136,0.16); color: var(--green); border: 1px solid rgba(0,255,136,0.45); }
     .off { background: rgba(255,71,87,0.16); color: var(--red); border: 1px solid rgba(255,71,87,0.45); }
 
-    .msg { font-size: 12px; font-weight: 700; margin-top: 8px; min-height: 16px; }
+    details.gh-box {
+      background: #080a10;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-top: 4px;
+    }
+    details.gh-box summary {
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    details.gh-box[open] summary { margin-bottom: 10px; color: var(--cyan); }
+
+    .msg { font-size: 12px; font-weight: 700; margin-top: 8px; min-height: 16px; white-space: pre-line; }
     .msg.ok { color: var(--green); }
     .msg.err { color: var(--red); }
 
@@ -310,10 +311,10 @@
   </header>
 
   <main class="container">
-    <!-- TELA DE LOGIN -->
+    <!-- LOGIN -->
     <section class="login-card" id="loginView">
       <h2>🔐 Painel Admin</h2>
-      <p>Digite seu PIN para gerenciar produtos, fotos, status e anúncios.</p>
+      <p>Digite seu PIN para gerenciar produtos, downloads, fotos e anúncios.</p>
       <div class="form-group">
         <input type="password" inputmode="numeric" id="pinInput" class="form-control" placeholder="••••••" maxlength="12" style="text-align:center; letter-spacing:4px;" />
       </div>
@@ -321,15 +322,16 @@
       <div class="msg err" id="loginError"></div>
     </section>
 
-    <!-- PAINEL LOGADO -->
+    <!-- PAINEL -->
     <section id="adminView" style="display:none;">
       <div class="tabs">
-        <button class="tab-btn active" data-tab="produtos">📦 Produtos</button>
-        <button class="tab-btn" data-tab="novo">➕ Novo / Editar</button>
+        <button class="tab-btn active" data-tab="produtos">📦 Loja</button>
+        <button class="tab-btn" data-tab="novo">➕ Item</button>
+        <button class="tab-btn" data-tab="downloads">📥 Downloads</button>
         <button class="tab-btn" data-tab="anuncio">📢 Anúncio</button>
       </div>
 
-      <!-- ABA 1: LISTA DE PRODUTOS -->
+      <!-- ABA 1: PRODUTOS -->
       <div class="panel-section active" id="tab-produtos">
         <div class="form-group">
           <input type="text" id="filterInput" class="form-control" placeholder="🔍 Filtrar produto..." />
@@ -397,7 +399,7 @@
           </div>
 
           <div class="form-group">
-            <label>Descrição (aparece quando o cliente clica no produto)</label>
+            <label>Descrição</label>
             <textarea id="prodDesc" class="form-control" placeholder="Descreva funções, compatibilidade e observações..."></textarea>
           </div>
 
@@ -405,7 +407,7 @@
             <label>Tipo de Planos</label>
             <select id="planType" class="form-control">
               <option value="3plans">3 Planos (1 Dia / 7 Dias / 30 Dias)</option>
-              <option value="1plan">Plano Único (Ex: Conta Guest / Textura)</option>
+              <option value="1plan">Plano Único</option>
             </select>
           </div>
 
@@ -451,19 +453,95 @@
         </div>
       </div>
 
-      <!-- ABA 3: ANÚNCIO FLUTUANTE -->
+      <!-- ABA 3: DOWNLOADS -->
+      <div class="panel-section" id="tab-downloads">
+        <div class="card">
+          <div class="card-title">
+            <span id="dlFormHeading">📥 Publicar Arquivo de Download</span>
+            <button type="button" class="btn-secondary" id="resetDlBtn">Limpar</button>
+          </div>
+
+          <input type="hidden" id="dlId" />
+
+          <div class="form-group">
+            <label>Nome na loja (opcional — se vazio, usa o nome do arquivo)</label>
+            <input type="text" id="dlName" class="form-control" placeholder="Ex: Painel Android VIP" />
+          </div>
+
+          <div class="row-2">
+            <div class="form-group">
+              <label>Plataforma</label>
+              <select id="dlPlatform" class="form-control">
+                <option value="android">Android</option>
+                <option value="ios">iOS</option>
+                <option value="ff">Free Fire</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Versão (opcional)</label>
+              <input type="text" id="dlVersion" class="form-control" placeholder="Ex: 2.4" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Arquivo pequeno (~2 MB: .apk, .zip, .ipa)</label>
+            <input type="file" id="dlFileInput" class="form-control" />
+          </div>
+
+          <button type="button" class="btn-cyan" id="compileUploadBtn">🚀 Enviar Arquivo e Publicar na Loja</button>
+
+          <details class="gh-box" id="ghDetails">
+            <summary>⚙️ Conexão GitHub (configura 1 vez) / Link manual</summary>
+            <div class="row-2">
+              <div class="form-group">
+                <label>Usuário / Org GitHub</label>
+                <input type="text" id="ghOwner" class="form-control" placeholder="ex: cezaraugusto" />
+              </div>
+              <div class="form-group">
+                <label>Repositório</label>
+                <input type="text" id="ghRepo" class="form-control" placeholder="ex: FFMAX-Hologram-APK" />
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="form-group">
+                <label>Branch</label>
+                <input type="text" id="ghBranch" class="form-control" value="main" />
+              </div>
+              <div class="form-group">
+                <label>Pasta no repo</label>
+                <input type="text" id="ghFolder" class="form-control" value="downloads" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Token GitHub (fica só neste celular)</label>
+              <input type="password" id="ghToken" class="form-control" placeholder="github_pat_..." />
+            </div>
+            <div class="form-group">
+              <label>Descrição curta (opcional)</label>
+              <textarea id="dlDesc" class="form-control" style="min-height:58px;" placeholder="Ex: Instale antes e ative com sua key."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Link direto (se já estiver hospedado)</label>
+              <input type="url" id="dlUrlInput" class="form-control" placeholder="https://..." />
+            </div>
+            <button type="button" class="btn-secondary" id="saveDownloadBtn" style="width:100%;">💾 Salvar Link / Dados Manualmente</button>
+          </details>
+
+          <div class="msg" id="dlMsg"></div>
+        </div>
+
+        <div id="downloadsList"></div>
+      </div>
+
+      <!-- ABA 4: ANÚNCIO -->
       <div class="panel-section" id="tab-anuncio">
         <div class="card">
           <div class="card-title">
             <span>📢 Anúncio Flutuante Especial</span>
             <button type="button" class="toggle-btn off" id="toggleAnuncioActive">DESATIVADO</button>
           </div>
-          <p style="font-size:12px; color:var(--muted); margin-bottom:12px; line-height:1.4;">
-            Aparece flutuando no meio da tela quando o cliente entra na loja (ideal para <b>teste gratuito</b>, drop free ou aviso importante).
-          </p>
-
           <div class="form-group">
-            <label>Selo (ex: TESTE GRÁTIS, AVISO)</label>
+            <label>Selo</label>
             <input type="text" id="anuncioBadge" class="form-control" placeholder="TESTE GRÁTIS" />
           </div>
           <div class="form-group">
@@ -472,17 +550,16 @@
           </div>
           <div class="form-group">
             <label>Mensagem</label>
-            <textarea id="anuncioMessage" class="form-control" placeholder="Escreva os detalhes do anúncio..."></textarea>
+            <textarea id="anuncioMessage" class="form-control" placeholder="Detalhes do anúncio..."></textarea>
           </div>
           <div class="form-group">
             <label>Texto do Botão</label>
             <input type="text" id="anuncioBtnText" class="form-control" placeholder="Ex: Garantir no Zap" />
           </div>
           <div class="form-group">
-            <label>Link do Botão (opcional — deixe vazio só para fechar)</label>
+            <label>Link do Botão (opcional)</label>
             <input type="url" id="anuncioBtnLink" class="form-control" placeholder="https://wa.me/5565996674273" />
           </div>
-
           <button type="button" class="btn-primary" id="saveAnuncioBtn">💾 Salvar Anúncio</button>
           <div class="msg" id="anuncioSaveMsg"></div>
         </div>
@@ -497,6 +574,8 @@
     import { getDatabase, ref, set, remove, onValue } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
 
     const ADMIN_PIN = "260619";
+    // Se quiser deixar fixo de vez sem preencher na tela, coloque aqui:
+    const FIXED_GH = { owner: "", repo: "", branch: "main", folder: "downloads" };
 
     const firebaseConfig = {
       apiKey: "AIzaSyD4rUtYNR3gfZJtED8fbNTtKWgugM04y0Q",
@@ -513,8 +592,10 @@
     const db = getDatabase(app);
     const lojaRef = ref(db, "loja");
     const anuncioRef = ref(db, "anuncio");
+    const downloadsRef = ref(db, "downloads");
 
     let PRODUCTS = [];
+    let DOWNLOADS = [];
     let currentImgData = "";
     let prodPromoActive = false;
     let anuncioActive = false;
@@ -523,11 +604,11 @@
       const t = document.getElementById("toast");
       t.innerText = text;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2000);
+      setTimeout(() => t.classList.remove("show"), 2200);
     }
 
     function slugify(str) {
-      return str.toLowerCase()
+      return (str || "").toLowerCase()
         .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-|-$/g, "");
@@ -544,17 +625,93 @@
       document.querySelectorAll(".panel-section").forEach(s => s.classList.toggle("active", s.id === "tab-" + name));
     }
 
+    // GITHUB LOCAL
+    function loadGhInputs() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("booyah_gh_cfg") || "{}");
+        document.getElementById("ghOwner").value = saved.owner || FIXED_GH.owner || "";
+        document.getElementById("ghRepo").value = saved.repo || FIXED_GH.repo || "";
+        document.getElementById("ghBranch").value = saved.branch || FIXED_GH.branch || "main";
+        document.getElementById("ghFolder").value = saved.folder || FIXED_GH.folder || "downloads";
+        document.getElementById("ghToken").value = saved.token || "";
+      } catch {}
+    }
+
+    function getGhConfig() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem("booyah_gh_cfg") || "{}"); } catch {}
+      const cfg = {
+        owner: (document.getElementById("ghOwner").value || saved.owner || FIXED_GH.owner || "").trim(),
+        repo: (document.getElementById("ghRepo").value || saved.repo || FIXED_GH.repo || "").trim(),
+        branch: (document.getElementById("ghBranch").value || saved.branch || FIXED_GH.branch || "main").trim(),
+        folder: (document.getElementById("ghFolder").value || saved.folder || FIXED_GH.folder || "downloads").trim().replace(/^\/|\/$/g, ""),
+        token: (document.getElementById("ghToken").value || saved.token || "").trim()
+      };
+      try { localStorage.setItem("booyah_gh_cfg", JSON.stringify(cfg)); } catch {}
+      return cfg;
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || "");
+          const idx = result.indexOf(",");
+          resolve(idx >= 0 ? result.slice(idx + 1) : result);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadFileToGitHub(file, cfg) {
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        document.getElementById("ghDetails").open = true;
+        throw new Error("Abra 'Conexão GitHub' e preencha usuário, repo e token uma vez.");
+      }
+      const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const path = `${cfg.folder}/${cleanName}`;
+      const apiBase = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${path}`;
+      const headers = {
+        "Authorization": `Bearer ${cfg.token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
+
+      let sha = undefined;
+      const checkRes = await fetch(`${apiBase}?ref=${encodeURIComponent(cfg.branch)}`, { headers });
+      if (checkRes.ok) {
+        const existing = await checkRes.json();
+        sha = existing.sha;
+      }
+
+      const contentBase64 = await fileToBase64(file);
+      const putRes = await fetch(apiBase, {
+        method: "PUT",
+        headers,
+        body: JSON.stringify({
+          message: `upload ${cleanName} via BOOYAH VIP ADMIN`,
+          content: contentBase64,
+          branch: cfg.branch,
+          ...(sha ? { sha } : {})
+        })
+      });
+
+      if (!putRes.ok) {
+        const errData = await putRes.json().catch(() => ({}));
+        throw new Error(errData.message || `Falha no GitHub (${putRes.status})`);
+      }
+
+      return `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/${path}`;
+    }
+
+    // PRODUTOS
     function setImgPreview(src) {
       currentImgData = src || "";
       const box = document.getElementById("imgPreview");
-      if (currentImgData) {
-        box.innerHTML = `<img src="${currentImgData}" alt="Preview" />`;
-      } else {
-        box.innerHTML = "Sem foto";
-      }
+      box.innerHTML = currentImgData ? `<img src="${currentImgData}" alt="Preview" />` : "Sem foto";
     }
 
-    // Redimensiona a foto escolhida do celular para caber leve no Realtime Database
     function compressImage(file, maxW = 720, quality = 0.78) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -580,29 +737,21 @@
     function renderProductsList() {
       const q = document.getElementById("filterInput").value.toLowerCase().trim();
       const wrap = document.getElementById("productsList");
-
-      const list = PRODUCTS.filter(p =>
-        (p.name || "").toLowerCase().includes(q) ||
-        (p.platformLabel || "").toLowerCase().includes(q)
-      );
-
-      if (list.length === 0) {
+      const list = PRODUCTS.filter(p => (p.name || "").toLowerCase().includes(q));
+      if (!list.length) {
         wrap.innerHTML = `<p style="color:var(--muted); text-align:center; padding:30px 0;">Nenhum produto encontrado.</p>`;
         return;
       }
-
       wrap.innerHTML = list.map(p => {
         const st = p.status || (p.online === false ? "offline" : "online");
         const stText = st === "manutencao" ? "MANUTENÇÃO" : st === "teste" ? "EM TESTE" : st === "offline" ? "OFFLINE" : "ONLINE";
         const thumb = p.image ? `<img src="${p.image}" alt="${p.name}" />` : `SEM<br>FOTO`;
-        const promoTxt = p.promoActive && Number(p.promoDiscount) > 0 ? ` • 🔥 -${p.promoDiscount}%` : "";
-
         return `
           <div class="prod-item">
             <div class="prod-thumb">${thumb}</div>
             <div class="prod-info">
               <strong>${p.name}</strong>
-              <small>${p.platformLabel} • ${Number(p.keysStock ?? 0)} keys${promoTxt}</small>
+              <small>${p.platformLabel} • ${Number(p.keysStock ?? 0)} keys</small>
               <span class="status-pill st-${st}">${stText}</span>
             </div>
             <div style="display:flex; flex-direction:column; gap:6px;">
@@ -613,12 +762,8 @@
         `;
       }).join("");
 
-      wrap.querySelectorAll("[data-edit]").forEach(btn => {
-        btn.addEventListener("click", () => loadProductToForm(btn.dataset.edit));
-      });
-      wrap.querySelectorAll("[data-del]").forEach(btn => {
-        btn.addEventListener("click", () => deleteProduct(btn.dataset.del));
-      });
+      wrap.querySelectorAll("[data-edit]").forEach(b => b.addEventListener("click", () => loadProductToForm(b.dataset.edit)));
+      wrap.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", () => deleteProduct(b.dataset.del)));
     }
 
     function updatePromoBtnUI() {
@@ -661,7 +806,6 @@
     function loadProductToForm(id) {
       const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
-
       document.getElementById("formHeading").innerText = "✏️ Editando: " + p.name;
       document.getElementById("prodId").value = p.id;
       document.getElementById("prodName").value = p.name || "";
@@ -672,7 +816,6 @@
       document.getElementById("prodDesc").value = p.description || "";
       document.getElementById("imgUrlInput").value = (p.image && !p.image.startsWith("data:")) ? p.image : "";
       setImgPreview(p.image || "");
-
       const plans = p.plans || [];
       if (plans.length === 1) {
         document.getElementById("planType").value = "1plan";
@@ -688,138 +831,154 @@
         document.getElementById("price7d").value = plans[1]?.price ?? 30;
         document.getElementById("price30d").value = plans[2]?.price ?? 50;
       }
-
       prodPromoActive = Boolean(p.promoActive);
       document.getElementById("prodDiscount").value = Number(p.promoDiscount ?? 0);
       updatePromoBtnUI();
-      document.getElementById("prodSaveMsg").innerText = "";
-
       switchTab("novo");
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     async function saveProduct() {
       const msg = document.getElementById("prodSaveMsg");
-      const btn = document.getElementById("saveProductBtn");
-
       const name = document.getElementById("prodName").value.trim();
-      if (!name) {
-        msg.className = "msg err";
-        msg.innerText = "Digite o nome do produto.";
-        return;
-      }
-
-      const existingId = document.getElementById("prodId").value.trim();
-      const id = existingId || slugify(name) || ("prod-" + Date.now());
+      if (!name) { msg.className = "msg err"; msg.innerText = "Digite o nome do produto."; return; }
+      const id = document.getElementById("prodId").value.trim() || slugify(name) || ("prod-" + Date.now());
       const platform = document.getElementById("prodPlatform").value;
       const status = document.getElementById("prodStatus").value;
-
-      let plans = [];
-      if (document.getElementById("planType").value === "1plan") {
-        plans = [{
-          id: "unit",
-          label: document.getElementById("singlePlanLabel").value.trim() || "Unidade",
-          price: Number(document.getElementById("singlePlanPrice").value) || 15
-        }];
-      } else {
-        plans = [
-          { id: "1d", label: "1 Dia", price: Number(document.getElementById("price1d").value) || 15 },
-          { id: "7d", label: "7 Dias", price: Number(document.getElementById("price7d").value) || 30 },
-          { id: "30d", label: "30 Dias", price: Number(document.getElementById("price30d").value) || 50 }
-        ];
-      }
-
-      const urlInput = document.getElementById("imgUrlInput").value.trim();
-      const finalImg = urlInput || currentImgData || "";
-
+      const plans = document.getElementById("planType").value === "1plan"
+        ? [{ id: "unit", label: document.getElementById("singlePlanLabel").value.trim() || "Unidade", price: Number(document.getElementById("singlePlanPrice").value) || 15 }]
+        : [
+            { id: "1d", label: "1 Dia", price: Number(document.getElementById("price1d").value) || 15 },
+            { id: "7d", label: "7 Dias", price: Number(document.getElementById("price7d").value) || 30 },
+            { id: "30d", label: "30 Dias", price: Number(document.getElementById("price30d").value) || 50 }
+          ];
       const payload = {
-        id,
-        name,
-        platform,
-        platformLabel: getPlatformLabel(platform),
-        status,
-        online: status === "online",
+        id, name, platform, platformLabel: getPlatformLabel(platform), status, online: status === "online",
         keysStock: Math.max(0, parseInt(document.getElementById("prodStock").value, 10) || 0),
         order: parseInt(document.getElementById("prodOrder").value, 10) || 99,
         description: document.getElementById("prodDesc").value.trim(),
-        plans,
-        promoActive: prodPromoActive,
+        plans, promoActive: prodPromoActive,
         promoDiscount: Math.min(99, Math.max(0, parseInt(document.getElementById("prodDiscount").value, 10) || 0)),
-        image: finalImg
+        image: document.getElementById("imgUrlInput").value.trim() || currentImgData || ""
       };
-
-      btn.disabled = true;
-      msg.className = "msg";
-      msg.innerText = "Salvando...";
-
       try {
         await set(ref(db, "loja/" + id), payload);
-        msg.className = "msg ok";
-        msg.innerText = "✓ Produto salvo e sincronizado com a loja!";
+        msg.className = "msg ok"; msg.innerText = "✓ Produto salvo!";
         showToast("✓ Produto salvo!");
-      } catch (e) {
-        msg.className = "msg err";
-        msg.innerText = "Erro ao salvar: " + e.message;
-      } finally {
-        btn.disabled = false;
-      }
+      } catch (e) { msg.className = "msg err"; msg.innerText = "Erro: " + e.message; }
     }
 
     async function deleteProduct(id) {
-      const p = PRODUCTS.find(x => x.id === id);
-      if (!confirm(`Excluir "${p ? p.name : id}" da loja?`)) return;
-      try {
-        await remove(ref(db, "loja/" + id));
-        showToast("Produto excluído");
-      } catch (e) {
-        alert("Erro ao excluir: " + e.message);
-      }
+      if (!confirm("Excluir este produto?")) return;
+      await remove(ref(db, "loja/" + id));
+      showToast("Produto excluído");
     }
 
+    // DOWNLOADS
+    function resetDlForm() {
+      document.getElementById("dlFormHeading").innerText = "📥 Publicar Arquivo de Download";
+      document.getElementById("dlId").value = "";
+      document.getElementById("dlName").value = "";
+      document.getElementById("dlPlatform").value = "android";
+      document.getElementById("dlVersion").value = "";
+      document.getElementById("dlDesc").value = "";
+      document.getElementById("dlUrlInput").value = "";
+      document.getElementById("dlFileInput").value = "";
+      document.getElementById("dlMsg").innerText = "";
+    }
+
+    function renderDownloadsList() {
+      const wrap = document.getElementById("downloadsList");
+      if (!DOWNLOADS.length) {
+        wrap.innerHTML = `<p style="color:var(--muted); text-align:center; padding:18px 0;">Nenhum download cadastrado ainda.</p>`;
+        return;
+      }
+      wrap.innerHTML = DOWNLOADS.map(d => `
+        <div class="prod-item">
+          <div class="prod-thumb" style="color:var(--cyan);">APK/ZIP</div>
+          <div class="prod-info">
+            <strong>${d.name}</strong>
+            <small>${getPlatformLabel(d.platform)} ${d.version ? "• v" + d.version : ""}<br>${d.url || ""}</small>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <button class="btn-secondary" data-dledit="${d.id}">Editar</button>
+            <button class="btn-danger" data-dldel="${d.id}">Excluir</button>
+          </div>
+        </div>
+      `).join("");
+
+      wrap.querySelectorAll("[data-dledit]").forEach(b => b.addEventListener("click", () => {
+        const d = DOWNLOADS.find(x => x.id === b.dataset.dledit);
+        if (!d) return;
+        document.getElementById("dlFormHeading").innerText = "✏️ Editando: " + d.name;
+        document.getElementById("dlId").value = d.id;
+        document.getElementById("dlName").value = d.name || "";
+        document.getElementById("dlPlatform").value = d.platform || "android";
+        document.getElementById("dlVersion").value = d.version || "";
+        document.getElementById("dlDesc").value = d.description || "";
+        document.getElementById("dlUrlInput").value = d.url || "";
+        document.getElementById("ghDetails").open = true;
+      }));
+
+      wrap.querySelectorAll("[data-dldel]").forEach(b => b.addEventListener("click", async () => {
+        if (!confirm("Remover este download?")) return;
+        await remove(ref(db, "downloads/" + b.dataset.dldel));
+        showToast("Download removido");
+      }));
+    }
+
+    async function saveDownloadRecord(overrideUrl = "") {
+      const msg = document.getElementById("dlMsg");
+      const file = document.getElementById("dlFileInput").files[0];
+      const name = document.getElementById("dlName").value.trim() || (file ? file.name : "");
+      const url = (overrideUrl || document.getElementById("dlUrlInput").value).trim();
+      if (!name || !url) { msg.className = "msg err"; msg.innerText = "Escolha um arquivo ou cole um link."; return; }
+      const existingId = document.getElementById("dlId").value.trim();
+      const id = existingId || slugify(name) || ("dl-" + Date.now());
+      const existing = DOWNLOADS.find(x => x.id === existingId);
+      await set(ref(db, "downloads/" + id), {
+        id,
+        name,
+        platform: document.getElementById("dlPlatform").value,
+        version: document.getElementById("dlVersion").value.trim(),
+        order: existing?.order ?? (DOWNLOADS.length + 1),
+        description: document.getElementById("dlDesc").value.trim(),
+        url
+      });
+      msg.className = "msg ok";
+      msg.innerText = "✓ Download publicado na loja!";
+      showToast("✓ Download salvo!");
+    }
+
+    // ANÚNCIO
     async function saveAnuncio() {
       const msg = document.getElementById("anuncioSaveMsg");
-      const btn = document.getElementById("saveAnuncioBtn");
-      btn.disabled = true;
-      msg.className = "msg";
-      msg.innerText = "Salvando anúncio...";
-
-      const payload = {
+      await set(anuncioRef, {
         active: anuncioActive,
         badge: document.getElementById("anuncioBadge").value.trim() || "AVISO",
         title: document.getElementById("anuncioTitle").value.trim(),
         message: document.getElementById("anuncioMessage").value.trim(),
         btnText: document.getElementById("anuncioBtnText").value.trim() || "Conferir Agora",
         btnLink: document.getElementById("anuncioBtnLink").value.trim()
-      };
-
-      try {
-        await set(anuncioRef, payload);
-        msg.className = "msg ok";
-        msg.innerText = payload.active ? "✓ Anúncio ativado na loja!" : "✓ Anúncio desativado!";
-        showToast("✓ Anúncio salvo!");
-      } catch (e) {
-        msg.className = "msg err";
-        msg.innerText = "Erro ao salvar: " + e.message;
-      } finally {
-        btn.disabled = false;
-      }
+      });
+      msg.className = "msg ok";
+      msg.innerText = anuncioActive ? "✓ Anúncio ativado!" : "✓ Anúncio desativado!";
+      showToast("✓ Anúncio salvo!");
     }
 
     // EVENTOS
     document.getElementById("loginBtn").addEventListener("click", () => {
-      const pin = document.getElementById("pinInput").value.trim();
-      if (pin !== ADMIN_PIN) {
+      if (document.getElementById("pinInput").value.trim() !== ADMIN_PIN) {
         document.getElementById("loginError").innerText = "PIN incorreto.";
         return;
       }
       document.getElementById("loginView").style.display = "none";
       document.getElementById("adminView").style.display = "block";
       document.getElementById("logoutBtn").style.display = "inline-block";
+      loadGhInputs();
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
       document.getElementById("pinInput").value = "";
-      document.getElementById("loginError").innerText = "";
       document.getElementById("adminView").style.display = "none";
       document.getElementById("logoutBtn").style.display = "none";
       document.getElementById("loginView").style.display = "block";
@@ -829,48 +988,56 @@
     document.getElementById("filterInput").addEventListener("input", renderProductsList);
     document.getElementById("resetFormBtn").addEventListener("click", resetForm);
     document.getElementById("saveProductBtn").addEventListener("click", saveProduct);
+    document.getElementById("resetDlBtn").addEventListener("click", resetDlForm);
+    document.getElementById("saveDownloadBtn").addEventListener("click", () => saveDownloadRecord());
     document.getElementById("saveAnuncioBtn").addEventListener("click", saveAnuncio);
+
+    document.getElementById("compileUploadBtn").addEventListener("click", async () => {
+      const msg = document.getElementById("dlMsg");
+      const btn = document.getElementById("compileUploadBtn");
+      const file = document.getElementById("dlFileInput").files[0];
+      if (!file) { msg.className = "msg err"; msg.innerText = "Selecione um arquivo para enviar."; return; }
+      const cfg = getGhConfig();
+      btn.disabled = true;
+      msg.className = "msg";
+      msg.innerText = "Enviando arquivo...";
+      try {
+        const rawUrl = await uploadFileToGitHub(file, cfg);
+        document.getElementById("dlUrlInput").value = rawUrl;
+        await saveDownloadRecord(rawUrl);
+        msg.className = "msg ok";
+        msg.innerText = "✓ Enviado e publicado na loja!\n" + rawUrl;
+      } catch (e) {
+        msg.className = "msg err";
+        msg.innerText = "Erro: " + e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    });
 
     document.getElementById("planType").addEventListener("change", (e) => {
       const is1 = e.target.value === "1plan";
       document.getElementById("plans3Box").style.display = is1 ? "none" : "grid";
       document.getElementById("plans1Box").style.display = is1 ? "grid" : "none";
     });
-
-    document.getElementById("toggleProdPromo").addEventListener("click", () => {
-      prodPromoActive = !prodPromoActive;
-      updatePromoBtnUI();
-    });
-    document.getElementById("toggleAnuncioActive").addEventListener("click", () => {
-      anuncioActive = !anuncioActive;
-      updateAnuncioBtnUI();
-    });
+    document.getElementById("toggleProdPromo").addEventListener("click", () => { prodPromoActive = !prodPromoActive; updatePromoBtnUI(); });
+    document.getElementById("toggleAnuncioActive").addEventListener("click", () => { anuncioActive = !anuncioActive; updateAnuncioBtnUI(); });
 
     document.getElementById("imgFileInput").addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      try {
-        const compressed = await compressImage(file);
-        document.getElementById("imgUrlInput").value = "";
-        setImgPreview(compressed);
-        showToast("Foto carregada!");
-      } catch {
-        alert("Não foi possível carregar essa imagem.");
-      }
+      setImgPreview(await compressImage(file));
+      document.getElementById("imgUrlInput").value = "";
+      showToast("Foto carregada!");
     });
-
-    document.getElementById("imgUrlInput").addEventListener("input", (e) => {
-      const val = e.target.value.trim();
-      if (val) setImgPreview(val);
-    });
-
+    document.getElementById("imgUrlInput").addEventListener("input", (e) => { if (e.target.value.trim()) setImgPreview(e.target.value.trim()); });
     document.getElementById("clearImgBtn").addEventListener("click", () => {
       document.getElementById("imgUrlInput").value = "";
       document.getElementById("imgFileInput").value = "";
       setImgPreview("");
     });
 
-    // FIREBASE REALTIME
+    // FIREBASE
     onValue(lojaRef, (snap) => {
       const raw = snap.val();
       const list = raw ? (Array.isArray(raw) ? raw.filter(Boolean) : Object.values(raw)) : [];
@@ -878,8 +1045,14 @@
       PRODUCTS = list;
       renderProductsList();
       document.getElementById("dbStatus").innerText = "Online • Sincronizado";
-    }, () => {
-      document.getElementById("dbStatus").innerText = "Erro de conexão";
+    });
+
+    onValue(downloadsRef, (snap) => {
+      const raw = snap.val();
+      const list = raw ? (Array.isArray(raw) ? raw.filter(Boolean) : Object.values(raw)) : [];
+      list.sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+      DOWNLOADS = list;
+      renderDownloadsList();
     });
 
     onValue(anuncioRef, (snap) => {
