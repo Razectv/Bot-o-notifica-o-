@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Compartilhar no WhatsApp | Booyah VIP Store</title>
+  <title>Admin | BOOYAH VIP STORE</title>
   <style>
     :root {
       --bg: #07080d;
-      --surface: #0f121b;
-      --surface-2: #171d2c;
-      --border: #252f45;
+      --surface: #0e1118;
+      --surface-2: #151a26;
+      --border: #232a3b;
       --orange: #ff8a00;
       --gold: #ffd000;
       --cyan: #00f0ff;
       --green: #00ff88;
-      --whatsapp: #25d366;
+      --red: #ff4757;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --radius: 16px;
+      --radius: 14px;
     }
 
     * {
@@ -25,486 +25,874 @@
       margin: 0;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      background:
-        radial-gradient(circle at 15% 10%, rgba(255, 138, 0, 0.12), transparent 35%),
-        radial-gradient(circle at 85% 20%, rgba(0, 240, 255, 0.09), transparent 35%),
-        var(--bg);
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 15% 0%, rgba(255, 138, 0, 0.12), transparent 40%);
       color: var(--text);
       min-height: 100vh;
-      padding: 16px;
-      padding-bottom: 70px;
+      padding-bottom: 60px;
     }
 
-    input, select, textarea {
-      font-size: 16px !important;
+    input, select, textarea { font-size: 16px !important; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 8, 13, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 138, 0, 0.28);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--orange), var(--gold));
+      color: #08090d;
+      font-weight: 900;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand h1 { font-size: 14.5px; font-weight: 900; color: var(--gold); }
+    .brand span { font-size: 10.5px; color: var(--green); font-weight: 700; display: block; }
 
     .container {
-      max-width: 680px;
+      max-width: 920px;
       margin: 0 auto;
+      padding: 14px 12px;
     }
 
-    .header {
+    /* LOGIN */
+    .login-card {
+      max-width: 380px;
+      margin: 60px auto;
       background: var(--surface);
-      border: 1px solid rgba(255, 138, 0, 0.35);
-      border-radius: var(--radius);
-      padding: 16px;
+      border: 1px solid rgba(255, 138, 0, 0.4);
+      border-radius: 18px;
+      padding: 24px 18px;
+      text-align: center;
+    }
+
+    .login-card h2 { font-size: 19px; font-weight: 900; color: var(--gold); margin-bottom: 6px; }
+    .login-card p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+
+    /* TABS */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
       margin-bottom: 16px;
     }
 
-    .header h1 {
-      font-size: 18px;
-      font-weight: 900;
-      color: var(--gold);
-      margin-bottom: 4px;
-    }
-
-    .header p {
-      font-size: 12px;
+    .tab-btn {
+      padding: 10px 6px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
       color: var(--muted);
-      line-height: 1.45;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(90deg, var(--orange), var(--gold));
+      color: #08090d;
+      border-color: var(--gold);
     }
 
-    .panel {
+    /* FORMS */
+    .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-
-    .panel-title {
-      font-size: 14px;
-      font-weight: 800;
-      margin-bottom: 12px;
-      color: var(--cyan);
-    }
-
-    .form-group {
+      padding: 14px;
       margin-bottom: 12px;
     }
 
+    .card-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-group { margin-bottom: 11px; }
     .form-group label {
       display: block;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--muted);
       margin-bottom: 5px;
     }
 
-    .control {
+    .form-control {
       width: 100%;
       background: #080a10;
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-radius: 10px;
       outline: none;
     }
+    .form-control:focus { border-color: var(--orange); }
+    textarea.form-control { resize: vertical; min-height: 78px; line-height: 1.4; }
 
-    .control:focus {
-      border-color: var(--orange);
-    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
 
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    button {
-      border: none;
+    .btn-primary {
+      width: 100%;
+      padding: 12px;
       border-radius: 11px;
-      padding: 13px 14px;
-      font-weight: 800;
-      font-size: 13px;
-      cursor: pointer;
-      transition: transform 0.12s;
-    }
-
-    button:active {
-      transform: scale(0.97);
-    }
-
-    .btn-orange {
+      border: none;
       background: linear-gradient(90deg, var(--orange), var(--gold));
       color: #08090d;
+      font-weight: 900;
+      font-size: 13.5px;
+      cursor: pointer;
     }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .btn-cyan {
-      background: rgba(0, 240, 255, 0.14);
-      color: var(--cyan);
-      border: 1px solid rgba(0, 240, 255, 0.4);
-    }
-
-    .btn-whatsapp {
-      background: linear-gradient(90deg, var(--whatsapp), #1ee86c);
-      color: #04150a;
-      width: 100%;
-      margin-top: 10px;
-      box-shadow: 0 0 18px rgba(37, 211, 102, 0.3);
-    }
-
-    .btn-dark {
+    .btn-secondary {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      border: 1px solid var(--border);
-      width: 100%;
-      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
     }
 
-    .timer-bar {
+    .btn-danger {
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 71, 87, 0.45);
+      background: rgba(255, 71, 87, 0.14);
+      color: var(--red);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .status-pill {
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .st-online { background: rgba(0,255,136,0.14); color: var(--green); border: 1px solid rgba(0,255,136,0.4); }
+    .st-manutencao { background: rgba(255,208,0,0.15); color: var(--gold); border: 1px solid rgba(255,208,0,0.45); }
+    .st-teste { background: rgba(0,240,255,0.14); color: var(--cyan); border: 1px solid rgba(0,240,255,0.4); }
+    .st-offline { background: rgba(255,71,87,0.14); color: var(--red); border: 1px solid rgba(255,71,87,0.4); }
+
+    /* PRODUTO LIST */
+    .prod-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 11px;
+      align-items: center;
+    }
+
+    .prod-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      background: #080a10;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 800;
+      text-align: center;
+    }
+    .prod-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    .prod-info { flex: 1; min-width: 0; }
+    .prod-info strong { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .prod-info small { font-size: 11px; color: var(--muted); display: block; margin: 2px 0 6px; }
+
+    .img-preview-box {
+      width: 100%;
+      height: 150px;
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+      background: #080a10;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      background: #080a10;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-top: 12px;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
     }
+    .img-preview-box img { width: 100%; height: 100%; object-fit: cover; }
 
-    .timer-num {
-      font-family: monospace;
-      font-size: 18px;
+    .toggle-btn {
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 11px;
       font-weight: 900;
-      color: var(--gold);
+      cursor: pointer;
+      border: none;
     }
+    .on { background: rgba(0,255,136,0.16); color: var(--green); border: 1px solid rgba(0,255,136,0.45); }
+    .off { background: rgba(255,71,87,0.16); color: var(--red); border: 1px solid rgba(255,71,87,0.45); }
 
-    .banner-preview-wrap {
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
-    canvas {
-      display: block;
-      width: 100%;
-      max-width: 560px;
-      height: auto;
-      margin: 0 auto;
-      border-radius: 14px;
-      border: 2px solid rgba(255, 138, 0, 0.55);
-      background: #0b0e17;
-    }
-
-    .msg-box {
-      background: #080a10;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 13px;
-      line-height: 1.5;
-      white-space: pre-line;
-      color: #e2e8f0;
-    }
+    .msg { font-size: 12px; font-weight: 700; margin-top: 8px; min-height: 16px; }
+    .msg.ok { color: var(--green); }
+    .msg.err { color: var(--red); }
 
     .toast {
-      margin-top: 8px;
-      font-size: 12px;
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #121826;
+      border: 1px solid var(--green);
       color: var(--green);
-      font-weight: 700;
-      min-height: 18px;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 999px;
+      z-index: 200;
+      opacity: 0;
+      transition: all 0.25s ease;
+      pointer-events: none;
     }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .panel-section { display: none; }
+    .panel-section.active { display: block; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <h1>📲 Compartilhar Card no WhatsApp</h1>
-      <p>Gere o card com o link da sua loja e abra direto no compartilhamento para enviar no seu Canal.</p>
+
+  <header>
+    <div class="brand">
+      <div class="brand-logo">FF</div>
+      <div>
+        <h1>ADMIN • BOOYAH VIP</h1>
+        <span id="dbStatus">Conectando...</span>
+      </div>
     </div>
+    <button class="btn-secondary" id="logoutBtn" style="display:none;">Sair</button>
+  </header>
 
-    <div class="panel">
-      <div class="panel-title">1. Produto e Timer</div>
-
+  <main class="container">
+    <!-- TELA DE LOGIN -->
+    <section class="login-card" id="loginView">
+      <h2>🔐 Painel Admin</h2>
+      <p>Digite seu PIN para gerenciar produtos, fotos, status e anúncios.</p>
       <div class="form-group">
-        <label>Escolha o Produto / Plano</label>
-        <select id="itemSelect" class="control" onchange="generateNotification()"></select>
+        <input type="password" inputmode="numeric" id="pinInput" class="form-control" placeholder="••••••" maxlength="12" style="text-align:center; letter-spacing:4px;" />
+      </div>
+      <button class="btn-primary" id="loginBtn">Entrar no Painel</button>
+      <div class="msg err" id="loginError"></div>
+    </section>
+
+    <!-- PAINEL LOGADO -->
+    <section id="adminView" style="display:none;">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="produtos">📦 Produtos</button>
+        <button class="tab-btn" data-tab="novo">➕ Novo / Editar</button>
+        <button class="tab-btn" data-tab="anuncio">📢 Anúncio</button>
       </div>
 
-      <div class="btn-row">
-        <button class="btn-orange" onclick="generateNotification()">🎲 Gerar Nova</button>
-        <button class="btn-cyan" id="timerToggleBtn" onclick="toggleAutoTimer()">⏱️ Timer 5 Min</button>
+      <!-- ABA 1: LISTA DE PRODUTOS -->
+      <div class="panel-section active" id="tab-produtos">
+        <div class="form-group">
+          <input type="text" id="filterInput" class="form-control" placeholder="🔍 Filtrar produto..." />
+        </div>
+        <div id="productsList"></div>
       </div>
 
-      <div class="timer-bar">
-        <span id="timerStatus" style="font-size:12px; color:var(--muted);">Timer desligado</span>
-        <span class="timer-num" id="timerDisplay">05:00</span>
+      <!-- ABA 2: CRIAR / EDITAR PRODUTO -->
+      <div class="panel-section" id="tab-novo">
+        <div class="card">
+          <div class="card-title">
+            <span id="formHeading">➕ Adicionar Novo Produto</span>
+            <button type="button" class="btn-secondary" id="resetFormBtn">Limpar</button>
+          </div>
+
+          <input type="hidden" id="prodId" />
+
+          <div class="form-group">
+            <label>Foto de Capa do Produto</label>
+            <div class="img-preview-box" id="imgPreview">Sem foto</div>
+            <div class="row-2" style="margin-bottom:8px;">
+              <label class="btn-secondary" style="text-align:center; display:block; cursor:pointer;">
+                📁 Escolher Foto
+                <input type="file" id="imgFileInput" accept="image/*" style="display:none;" />
+              </label>
+              <button type="button" class="btn-danger" id="clearImgBtn">Remover Foto</button>
+            </div>
+            <input type="url" id="imgUrlInput" class="form-control" placeholder="Ou cole o link (URL) da imagem..." />
+          </div>
+
+          <div class="form-group">
+            <label>Nome do Produto</label>
+            <input type="text" id="prodName" class="form-control" placeholder="Ex: Painel Android" />
+          </div>
+
+          <div class="row-2">
+            <div class="form-group">
+              <label>Plataforma</label>
+              <select id="prodPlatform" class="form-control">
+                <option value="android">🤖 Android</option>
+                <option value="ios">🍎 iOS</option>
+                <option value="ff">🎯 Free Fire</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Status na Loja</label>
+              <select id="prodStatus" class="form-control">
+                <option value="online">🟢 Online</option>
+                <option value="manutencao">🟡 Manutenção</option>
+                <option value="teste">🔵 Em teste</option>
+                <option value="offline">🔴 Offline</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="form-group">
+              <label>Estoque (keys)</label>
+              <input type="number" inputmode="numeric" id="prodStock" class="form-control" min="0" value="10" />
+            </div>
+            <div class="form-group">
+              <label>Ordem na loja</label>
+              <input type="number" inputmode="numeric" id="prodOrder" class="form-control" min="1" value="15" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Descrição (aparece quando o cliente clica no produto)</label>
+            <textarea id="prodDesc" class="form-control" placeholder="Descreva funções, compatibilidade e observações..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Tipo de Planos</label>
+            <select id="planType" class="form-control">
+              <option value="3plans">3 Planos (1 Dia / 7 Dias / 30 Dias)</option>
+              <option value="1plan">Plano Único (Ex: Conta Guest / Textura)</option>
+            </select>
+          </div>
+
+          <div id="plans3Box" class="row-3">
+            <div class="form-group">
+              <label>1 Dia (R$)</label>
+              <input type="number" inputmode="decimal" step="0.01" id="price1d" class="form-control" value="15" />
+            </div>
+            <div class="form-group">
+              <label>7 Dias (R$)</label>
+              <input type="number" inputmode="decimal" step="0.01" id="price7d" class="form-control" value="30" />
+            </div>
+            <div class="form-group">
+              <label>30 Dias (R$)</label>
+              <input type="number" inputmode="decimal" step="0.01" id="price30d" class="form-control" value="50" />
+            </div>
+          </div>
+
+          <div id="plans1Box" class="row-2" style="display:none;">
+            <div class="form-group">
+              <label>Nome do plano</label>
+              <input type="text" id="singlePlanLabel" class="form-control" value="Unidade" />
+            </div>
+            <div class="form-group">
+              <label>Preço (R$)</label>
+              <input type="number" inputmode="decimal" step="0.01" id="singlePlanPrice" class="form-control" value="15" />
+            </div>
+          </div>
+
+          <div class="card" style="background:#080a10; padding:11px; margin-bottom:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <strong style="font-size:12.5px; color:var(--gold);">🔥 Promoção no Produto</strong>
+              <button type="button" class="toggle-btn off" id="toggleProdPromo">DESATIVADA</button>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Desconto (% OFF)</label>
+              <input type="number" inputmode="numeric" id="prodDiscount" class="form-control" min="0" max="99" value="0" />
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary" id="saveProductBtn">💾 Salvar Produto no Firebase</button>
+          <div class="msg" id="prodSaveMsg"></div>
+        </div>
       </div>
-    </div>
 
-    <div class="panel">
-      <div class="panel-title">2. Card e Texto</div>
+      <!-- ABA 3: ANÚNCIO FLUTUANTE -->
+      <div class="panel-section" id="tab-anuncio">
+        <div class="card">
+          <div class="card-title">
+            <span>📢 Anúncio Flutuante Especial</span>
+            <button type="button" class="toggle-btn off" id="toggleAnuncioActive">DESATIVADO</button>
+          </div>
+          <p style="font-size:12px; color:var(--muted); margin-bottom:12px; line-height:1.4;">
+            Aparece flutuando no meio da tela quando o cliente entra na loja (ideal para <b>teste gratuito</b>, drop free ou aviso importante).
+          </p>
 
-      <div class="banner-preview-wrap">
-        <canvas id="promoCanvas" width="800" height="420"></canvas>
-        <button class="btn-whatsapp" onclick="shareCardDirect()">
-          📤 Compartilhar Imagem no WhatsApp
-        </button>
-        <button class="btn-dark" onclick="downloadBanner()">⬇️ Baixar PNG</button>
-        <div class="toast" id="shareFeedback"></div>
+          <div class="form-group">
+            <label>Selo (ex: TESTE GRÁTIS, AVISO)</label>
+            <input type="text" id="anuncioBadge" class="form-control" placeholder="TESTE GRÁTIS" />
+          </div>
+          <div class="form-group">
+            <label>Título</label>
+            <input type="text" id="anuncioTitle" class="form-control" placeholder="Ex: Painel Grátis Liberado!" />
+          </div>
+          <div class="form-group">
+            <label>Mensagem</label>
+            <textarea id="anuncioMessage" class="form-control" placeholder="Escreva os detalhes do anúncio..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Texto do Botão</label>
+            <input type="text" id="anuncioBtnText" class="form-control" placeholder="Ex: Garantir no Zap" />
+          </div>
+          <div class="form-group">
+            <label>Link do Botão (opcional — deixe vazio só para fechar)</label>
+            <input type="url" id="anuncioBtnLink" class="form-control" placeholder="https://wa.me/5565996674273" />
+          </div>
+
+          <button type="button" class="btn-primary" id="saveAnuncioBtn">💾 Salvar Anúncio</button>
+          <div class="msg" id="anuncioSaveMsg"></div>
+        </div>
       </div>
+    </section>
+  </main>
 
-      <div class="msg-box" id="notificationText"></div>
+  <div class="toast" id="toast">Salvo!</div>
 
-      <button class="btn-dark" onclick="copyNotification()">📋 Copiar Texto</button>
-      <div class="toast" id="copyFeedback"></div>
-    </div>
-  </div>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getDatabase, ref, set, remove, onValue } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
 
-  <script>
-    // =========================================================================
-    // COLOQUE AQUI O LINK DA SUA LOJA
-    // =========================================================================
-    const STORE_LINK = "https://razectv.github.io/Loja-Xit/";
+    const ADMIN_PIN = "260619";
 
-    const NOTIFICATION_ITEMS = [
-      { label: "Painel Android - 1 Dia", price: "R$ 15,00", tag: "ANDROID" },
-      { label: "Painel Android - 7 Dias", price: "R$ 30,00", tag: "ANDROID" },
-      { label: "Painel Android - 30 Dias", price: "R$ 50,00", tag: "ANDROID" },
-      { label: "Painel Android External - 7 Dias", price: "R$ 30,00", tag: "ANDROID" },
-      { label: "Proxy Menu Android - 1 Dia", price: "R$ 15,00", tag: "ANDROID" },
-      { label: "Remote Android Bypass - 30 Dias", price: "R$ 50,00", tag: "ANDROID" },
-      { label: "Aimbot com Holograma - 7 Dias", price: "R$ 30,00", tag: "ANDROID" },
-      { label: "Holograma Android - 1 Dia", price: "R$ 15,00", tag: "ANDROID" },
-      { label: "Painel iOS Rage - 7 Dias", price: "R$ 30,00", tag: "iOS" },
-      { label: "Painel iOS Safe - 30 Dias", price: "R$ 50,00", tag: "iOS" },
-      { label: "HS iOS External - 1 Dia", price: "R$ 15,00", tag: "iOS" },
-      { label: "Remote iOS Bypass - 7 Dias", price: "R$ 30,00", tag: "iOS" },
-      { label: "Holograma iOS - 30 Dias", price: "R$ 50,00", tag: "iOS" },
-      { label: "Contas Guest - Unidade", price: "R$ 15,00", tag: "FREE FIRE" },
-      { label: "Textura Skins - Acesso", price: "R$ 15,00", tag: "FREE FIRE" },
-      { label: "Reset Key - 1x Reset", price: "R$ 15,00", tag: "FREE FIRE" }
-    ];
+    const firebaseConfig = {
+      apiKey: "AIzaSyD4rUtYNR3gfZJtED8fbNTtKWgugM04y0Q",
+      authDomain: "loja-xit-72360.firebaseapp.com",
+      databaseURL: "https://loja-xit-72360-default-rtdb.firebaseio.com",
+      projectId: "loja-xit-72360",
+      storageBucket: "loja-xit-72360.firebasestorage.app",
+      messagingSenderId: "169655873023",
+      appId: "1:169655873023:web:df88657e5986d34cca8bca",
+      measurementId: "G-YCGMTLJ034"
+    };
 
-    let timerInterval = null;
-    let secondsLeft = 300;
-    let timerRunning = false;
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const lojaRef = ref(db, "loja");
+    const anuncioRef = ref(db, "anuncio");
 
-    function populateSelect() {
-      const select = document.getElementById("itemSelect");
-      select.innerHTML = `<option value="random">🎲 Aleatório (rotacionar catálogo)</option>` +
-        NOTIFICATION_ITEMS.map((item, idx) =>
-          `<option value="${idx}">${item.tag} — ${item.label} (${item.price})</option>`
-        ).join("");
+    let PRODUCTS = [];
+    let currentImgData = "";
+    let prodPromoActive = false;
+    let anuncioActive = false;
+
+    function showToast(text) {
+      const t = document.getElementById("toast");
+      t.innerText = text;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
     }
 
-    function drawRoundedRect(ctx, x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
+    function slugify(str) {
+      return str.toLowerCase()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
     }
 
-    function drawBanner(item) {
-      const canvas = document.getElementById("promoCanvas");
-      if (!canvas || !canvas.getContext) return;
-      const ctx = canvas.getContext("2d");
+    function getPlatformLabel(p) {
+      if (p === "android") return "ANDROID";
+      if (p === "ios") return "iOS";
+      return "FREE FIRE";
+    }
 
-      const grad = ctx.createLinearGradient(0, 0, 800, 420);
-      grad.addColorStop(0, "#101522");
-      grad.addColorStop(0.55, "#090c14");
-      grad.addColorStop(1, "#261403");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 800, 420);
+    function switchTab(name) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+      document.querySelectorAll(".panel-section").forEach(s => s.classList.toggle("active", s.id === "tab-" + name));
+    }
 
-      ctx.strokeStyle = "rgba(255, 138, 0, 0.14)";
-      ctx.lineWidth = 2;
-      for (let i = 40; i < 800; i += 60) {
-        ctx.beginPath();
-        ctx.moveTo(i, 0);
-        ctx.lineTo(i, 420);
-        ctx.stroke();
+    function setImgPreview(src) {
+      currentImgData = src || "";
+      const box = document.getElementById("imgPreview");
+      if (currentImgData) {
+        box.innerHTML = `<img src="${currentImgData}" alt="Preview" />`;
+      } else {
+        box.innerHTML = "Sem foto";
       }
-
-      ctx.strokeStyle = "#ff8a00";
-      ctx.lineWidth = 5;
-      drawRoundedRect(ctx, 10, 10, 780, 400, 18);
-      ctx.stroke();
-
-      ctx.fillStyle = "rgba(0, 255, 136, 0.16)";
-      drawRoundedRect(ctx, 38, 36, 265, 38, 8);
-      ctx.fill();
-      ctx.fillStyle = "#00ff88";
-      ctx.font = "bold 17px Arial, sans-serif";
-      ctx.fillText("COMPRA APROVADA", 54, 61);
-
-      const tagColor = item.tag === "iOS" ? "#00f0ff" : item.tag === "ANDROID" ? "#00ff88" : "#ffd000";
-      ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
-      drawRoundedRect(ctx, 320, 36, 220, 38, 8);
-      ctx.fill();
-      ctx.fillStyle = tagColor;
-      ctx.font = "bold 17px Arial, sans-serif";
-      ctx.fillText("SISTEMA: " + item.tag, 336, 61);
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 36px Arial, sans-serif";
-      ctx.fillText(item.label.toUpperCase(), 38, 142, 720);
-
-      ctx.fillStyle = "#ffd000";
-      ctx.font = "bold 46px Arial, sans-serif";
-      ctx.fillText("VALOR: " + item.price, 38, 218, 720);
-
-      ctx.fillStyle = "rgba(255, 138, 0, 0.12)";
-      drawRoundedRect(ctx, 38, 265, 724, 105, 12);
-      ctx.fill();
-      ctx.strokeStyle = "rgba(255, 138, 0, 0.45)";
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      ctx.fillStyle = "#cbd5e1";
-      ctx.font = "bold 18px Arial, sans-serif";
-      ctx.fillText("GARANTA O SEU ACESSO EM:", 58, 302);
-
-      ctx.fillStyle = "#ff8a00";
-      ctx.font = "bold 24px monospace";
-      ctx.fillText(STORE_LINK, 58, 342, 680);
     }
 
-    function generateNotification() {
-      const selVal = document.getElementById("itemSelect").value;
-      const item = selVal === "random"
-        ? NOTIFICATION_ITEMS[Math.floor(Math.random() * NOTIFICATION_ITEMS.length)]
-        : NOTIFICATION_ITEMS[Number(selVal)];
-
-      const text = [
-        "✅ *COMPRA APROVADA!*",
-        "",
-        `🛒 *Produto:* ${item.label}`,
-        `💰 *Valor:* ${item.price}`,
-        "",
-        "⚡ *Pagamento confirmado e entrega realizada!*",
-        "",
-        "🛍️ *Garanta o seu também:*",
-        STORE_LINK,
-        "",
-        "❤️ *Obrigado pela preferência!*"
-      ].join("\n");
-
-      document.getElementById("notificationText").innerText = text;
-      document.getElementById("copyFeedback").innerText = "";
-      document.getElementById("shareFeedback").innerText = "";
-      drawBanner(item);
+    // Redimensiona a foto escolhida do celular para caber leve no Realtime Database
+    function compressImage(file, maxW = 720, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
     }
 
-    function updateTimerDisplay() {
-      const mins = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
-      const secs = String(secondsLeft % 60).padStart(2, "0");
-      document.getElementById("timerDisplay").innerText = `${mins}:${secs}`;
-    }
+    function renderProductsList() {
+      const q = document.getElementById("filterInput").value.toLowerCase().trim();
+      const wrap = document.getElementById("productsList");
 
-    function toggleAutoTimer() {
-      const btn = document.getElementById("timerToggleBtn");
-      const status = document.getElementById("timerStatus");
+      const list = PRODUCTS.filter(p =>
+        (p.name || "").toLowerCase().includes(q) ||
+        (p.platformLabel || "").toLowerCase().includes(q)
+      );
 
-      if (timerRunning) {
-        clearInterval(timerInterval);
-        timerRunning = false;
-        btn.innerText = "⏱️ Timer 5 Min";
-        status.innerText = "Timer pausado";
+      if (list.length === 0) {
+        wrap.innerHTML = `<p style="color:var(--muted); text-align:center; padding:30px 0;">Nenhum produto encontrado.</p>`;
         return;
       }
 
-      timerRunning = true;
-      btn.innerText = "⏸️ Pausar";
-      status.innerText = "Contagem de 5 min ativa";
+      wrap.innerHTML = list.map(p => {
+        const st = p.status || (p.online === false ? "offline" : "online");
+        const stText = st === "manutencao" ? "MANUTENÇÃO" : st === "teste" ? "EM TESTE" : st === "offline" ? "OFFLINE" : "ONLINE";
+        const thumb = p.image ? `<img src="${p.image}" alt="${p.name}" />` : `SEM<br>FOTO`;
+        const promoTxt = p.promoActive && Number(p.promoDiscount) > 0 ? ` • 🔥 -${p.promoDiscount}%` : "";
 
-      timerInterval = setInterval(() => {
-        secondsLeft--;
-        if (secondsLeft <= 0) {
-          secondsLeft = 300;
-          generateNotification();
-          status.innerText = "Nova postagem pronta! (" + new Date().toLocaleTimeString("pt-BR") + ")";
-        }
-        updateTimerDisplay();
-      }, 1000);
+        return `
+          <div class="prod-item">
+            <div class="prod-thumb">${thumb}</div>
+            <div class="prod-info">
+              <strong>${p.name}</strong>
+              <small>${p.platformLabel} • ${Number(p.keysStock ?? 0)} keys${promoTxt}</small>
+              <span class="status-pill st-${st}">${stText}</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <button class="btn-secondary" data-edit="${p.id}">Editar</button>
+              <button class="btn-danger" data-del="${p.id}">Excluir</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      wrap.querySelectorAll("[data-edit]").forEach(btn => {
+        btn.addEventListener("click", () => loadProductToForm(btn.dataset.edit));
+      });
+      wrap.querySelectorAll("[data-del]").forEach(btn => {
+        btn.addEventListener("click", () => deleteProduct(btn.dataset.del));
+      });
     }
 
-    function copyNotification() {
-      const text = document.getElementById("notificationText").innerText;
-      const feedback = document.getElementById("copyFeedback");
+    function updatePromoBtnUI() {
+      const b = document.getElementById("toggleProdPromo");
+      b.innerText = prodPromoActive ? "🔥 ATIVA" : "DESATIVADA";
+      b.className = "toggle-btn " + (prodPromoActive ? "on" : "off");
+    }
 
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-          feedback.innerText = "✓ Texto copiado!";
-        }).catch(() => fallbackCopy(text, feedback));
+    function updateAnuncioBtnUI() {
+      const b = document.getElementById("toggleAnuncioActive");
+      b.innerText = anuncioActive ? "ATIVADO" : "DESATIVADO";
+      b.className = "toggle-btn " + (anuncioActive ? "on" : "off");
+    }
+
+    function resetForm() {
+      document.getElementById("formHeading").innerText = "➕ Adicionar Novo Produto";
+      document.getElementById("prodId").value = "";
+      document.getElementById("prodName").value = "";
+      document.getElementById("prodPlatform").value = "android";
+      document.getElementById("prodStatus").value = "online";
+      document.getElementById("prodStock").value = "10";
+      document.getElementById("prodOrder").value = String(PRODUCTS.length + 1);
+      document.getElementById("prodDesc").value = "";
+      document.getElementById("planType").value = "3plans";
+      document.getElementById("plans3Box").style.display = "grid";
+      document.getElementById("plans1Box").style.display = "none";
+      document.getElementById("price1d").value = "15";
+      document.getElementById("price7d").value = "30";
+      document.getElementById("price30d").value = "50";
+      document.getElementById("singlePlanLabel").value = "Unidade";
+      document.getElementById("singlePlanPrice").value = "15";
+      document.getElementById("prodDiscount").value = "0";
+      document.getElementById("imgUrlInput").value = "";
+      prodPromoActive = false;
+      updatePromoBtnUI();
+      setImgPreview("");
+      document.getElementById("prodSaveMsg").innerText = "";
+    }
+
+    function loadProductToForm(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+
+      document.getElementById("formHeading").innerText = "✏️ Editando: " + p.name;
+      document.getElementById("prodId").value = p.id;
+      document.getElementById("prodName").value = p.name || "";
+      document.getElementById("prodPlatform").value = p.platform || "android";
+      document.getElementById("prodStatus").value = p.status || (p.online === false ? "offline" : "online");
+      document.getElementById("prodStock").value = Number(p.keysStock ?? 0);
+      document.getElementById("prodOrder").value = Number(p.order ?? 1);
+      document.getElementById("prodDesc").value = p.description || "";
+      document.getElementById("imgUrlInput").value = (p.image && !p.image.startsWith("data:")) ? p.image : "";
+      setImgPreview(p.image || "");
+
+      const plans = p.plans || [];
+      if (plans.length === 1) {
+        document.getElementById("planType").value = "1plan";
+        document.getElementById("plans3Box").style.display = "none";
+        document.getElementById("plans1Box").style.display = "grid";
+        document.getElementById("singlePlanLabel").value = plans[0].label || "Unidade";
+        document.getElementById("singlePlanPrice").value = plans[0].price ?? 15;
       } else {
-        fallbackCopy(text, feedback);
+        document.getElementById("planType").value = "3plans";
+        document.getElementById("plans3Box").style.display = "grid";
+        document.getElementById("plans1Box").style.display = "none";
+        document.getElementById("price1d").value = plans[0]?.price ?? 15;
+        document.getElementById("price7d").value = plans[1]?.price ?? 30;
+        document.getElementById("price30d").value = plans[2]?.price ?? 50;
       }
+
+      prodPromoActive = Boolean(p.promoActive);
+      document.getElementById("prodDiscount").value = Number(p.promoDiscount ?? 0);
+      updatePromoBtnUI();
+      document.getElementById("prodSaveMsg").innerText = "";
+
+      switchTab("novo");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function fallbackCopy(text, feedback) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      feedback.innerText = "✓ Texto copiado!";
-    }
+    async function saveProduct() {
+      const msg = document.getElementById("prodSaveMsg");
+      const btn = document.getElementById("saveProductBtn");
 
-    async function shareCardDirect() {
-      const canvas = document.getElementById("promoCanvas");
-      const text = document.getElementById("notificationText").innerText;
-      const feedback = document.getElementById("shareFeedback");
+      const name = document.getElementById("prodName").value.trim();
+      if (!name) {
+        msg.className = "msg err";
+        msg.innerText = "Digite o nome do produto.";
+        return;
+      }
+
+      const existingId = document.getElementById("prodId").value.trim();
+      const id = existingId || slugify(name) || ("prod-" + Date.now());
+      const platform = document.getElementById("prodPlatform").value;
+      const status = document.getElementById("prodStatus").value;
+
+      let plans = [];
+      if (document.getElementById("planType").value === "1plan") {
+        plans = [{
+          id: "unit",
+          label: document.getElementById("singlePlanLabel").value.trim() || "Unidade",
+          price: Number(document.getElementById("singlePlanPrice").value) || 15
+        }];
+      } else {
+        plans = [
+          { id: "1d", label: "1 Dia", price: Number(document.getElementById("price1d").value) || 15 },
+          { id: "7d", label: "7 Dias", price: Number(document.getElementById("price7d").value) || 30 },
+          { id: "30d", label: "30 Dias", price: Number(document.getElementById("price30d").value) || 50 }
+        ];
+      }
+
+      const urlInput = document.getElementById("imgUrlInput").value.trim();
+      const finalImg = urlInput || currentImgData || "";
+
+      const payload = {
+        id,
+        name,
+        platform,
+        platformLabel: getPlatformLabel(platform),
+        status,
+        online: status === "online",
+        keysStock: Math.max(0, parseInt(document.getElementById("prodStock").value, 10) || 0),
+        order: parseInt(document.getElementById("prodOrder").value, 10) || 99,
+        description: document.getElementById("prodDesc").value.trim(),
+        plans,
+        promoActive: prodPromoActive,
+        promoDiscount: Math.min(99, Math.max(0, parseInt(document.getElementById("prodDiscount").value, 10) || 0)),
+        image: finalImg
+      };
+
+      btn.disabled = true;
+      msg.className = "msg";
+      msg.innerText = "Salvando...";
 
       try {
-        const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
-        if (!blob) throw new Error("Falha ao gerar imagem");
-
-        const file = new File([blob], "notificacao-venda.png", { type: "image/png" });
-
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            files: [file],
-            text: text
-          });
-          feedback.innerText = "✓ Menu de compartilhamento aberto!";
-          return;
-        }
-
-        downloadBanner();
-        copyNotification();
-        feedback.innerText = "⚠️ Compartilhamento direto indisponível aqui: imagem baixada e texto copiado.";
-      } catch (err) {
-        if (err && err.name === "AbortError") {
-          feedback.innerText = "Compartilhamento cancelado.";
-          return;
-        }
-        downloadBanner();
-        copyNotification();
-        feedback.innerText = "⚠️ Abra no navegador do celular (HTTPS) para abrir o compartilhar direto.";
-      }
-    }
-
-    function downloadBanner() {
-      const canvas = document.getElementById("promoCanvas");
-      const feedback = document.getElementById("shareFeedback");
-
-      try {
-        const dataUrl = canvas.toDataURL("image/png");
-        const link = document.createElement("a");
-        link.download = "notificacao-canal.png";
-        link.href = dataUrl;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        feedback.innerText = "✓ Imagem PNG salva!";
+        await set(ref(db, "loja/" + id), payload);
+        msg.className = "msg ok";
+        msg.innerText = "✓ Produto salvo e sincronizado com a loja!";
+        showToast("✓ Produto salvo!");
       } catch (e) {
-        feedback.innerText = "⚠️ Não foi possível baixar neste editor.";
+        msg.className = "msg err";
+        msg.innerText = "Erro ao salvar: " + e.message;
+      } finally {
+        btn.disabled = false;
       }
     }
 
-    populateSelect();
-    generateNotification();
-    updateTimerDisplay();
+    async function deleteProduct(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!confirm(`Excluir "${p ? p.name : id}" da loja?`)) return;
+      try {
+        await remove(ref(db, "loja/" + id));
+        showToast("Produto excluído");
+      } catch (e) {
+        alert("Erro ao excluir: " + e.message);
+      }
+    }
+
+    async function saveAnuncio() {
+      const msg = document.getElementById("anuncioSaveMsg");
+      const btn = document.getElementById("saveAnuncioBtn");
+      btn.disabled = true;
+      msg.className = "msg";
+      msg.innerText = "Salvando anúncio...";
+
+      const payload = {
+        active: anuncioActive,
+        badge: document.getElementById("anuncioBadge").value.trim() || "AVISO",
+        title: document.getElementById("anuncioTitle").value.trim(),
+        message: document.getElementById("anuncioMessage").value.trim(),
+        btnText: document.getElementById("anuncioBtnText").value.trim() || "Conferir Agora",
+        btnLink: document.getElementById("anuncioBtnLink").value.trim()
+      };
+
+      try {
+        await set(anuncioRef, payload);
+        msg.className = "msg ok";
+        msg.innerText = payload.active ? "✓ Anúncio ativado na loja!" : "✓ Anúncio desativado!";
+        showToast("✓ Anúncio salvo!");
+      } catch (e) {
+        msg.className = "msg err";
+        msg.innerText = "Erro ao salvar: " + e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // EVENTOS
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      const pin = document.getElementById("pinInput").value.trim();
+      if (pin !== ADMIN_PIN) {
+        document.getElementById("loginError").innerText = "PIN incorreto.";
+        return;
+      }
+      document.getElementById("loginView").style.display = "none";
+      document.getElementById("adminView").style.display = "block";
+      document.getElementById("logoutBtn").style.display = "inline-block";
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      document.getElementById("pinInput").value = "";
+      document.getElementById("loginError").innerText = "";
+      document.getElementById("adminView").style.display = "none";
+      document.getElementById("logoutBtn").style.display = "none";
+      document.getElementById("loginView").style.display = "block";
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    document.getElementById("filterInput").addEventListener("input", renderProductsList);
+    document.getElementById("resetFormBtn").addEventListener("click", resetForm);
+    document.getElementById("saveProductBtn").addEventListener("click", saveProduct);
+    document.getElementById("saveAnuncioBtn").addEventListener("click", saveAnuncio);
+
+    document.getElementById("planType").addEventListener("change", (e) => {
+      const is1 = e.target.value === "1plan";
+      document.getElementById("plans3Box").style.display = is1 ? "none" : "grid";
+      document.getElementById("plans1Box").style.display = is1 ? "grid" : "none";
+    });
+
+    document.getElementById("toggleProdPromo").addEventListener("click", () => {
+      prodPromoActive = !prodPromoActive;
+      updatePromoBtnUI();
+    });
+    document.getElementById("toggleAnuncioActive").addEventListener("click", () => {
+      anuncioActive = !anuncioActive;
+      updateAnuncioBtnUI();
+    });
+
+    document.getElementById("imgFileInput").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImage(file);
+        document.getElementById("imgUrlInput").value = "";
+        setImgPreview(compressed);
+        showToast("Foto carregada!");
+      } catch {
+        alert("Não foi possível carregar essa imagem.");
+      }
+    });
+
+    document.getElementById("imgUrlInput").addEventListener("input", (e) => {
+      const val = e.target.value.trim();
+      if (val) setImgPreview(val);
+    });
+
+    document.getElementById("clearImgBtn").addEventListener("click", () => {
+      document.getElementById("imgUrlInput").value = "";
+      document.getElementById("imgFileInput").value = "";
+      setImgPreview("");
+    });
+
+    // FIREBASE REALTIME
+    onValue(lojaRef, (snap) => {
+      const raw = snap.val();
+      const list = raw ? (Array.isArray(raw) ? raw.filter(Boolean) : Object.values(raw)) : [];
+      list.sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+      PRODUCTS = list;
+      renderProductsList();
+      document.getElementById("dbStatus").innerText = "Online • Sincronizado";
+    }, () => {
+      document.getElementById("dbStatus").innerText = "Erro de conexão";
+    });
+
+    onValue(anuncioRef, (snap) => {
+      if (!snap.exists()) return;
+      const a = snap.val();
+      anuncioActive = Boolean(a.active);
+      updateAnuncioBtnUI();
+      document.getElementById("anuncioBadge").value = a.badge || "";
+      document.getElementById("anuncioTitle").value = a.title || "";
+      document.getElementById("anuncioMessage").value = a.message || "";
+      document.getElementById("anuncioBtnText").value = a.btnText || "";
+      document.getElementById("anuncioBtnLink").value = a.btnLink || "";
+    });
   </script>
 </body>
 </html>
