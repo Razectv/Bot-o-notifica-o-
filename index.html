@@ -156,6 +156,16 @@
       font-size: 13px;
       cursor: pointer;
     }
+    .btn-cyan {
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(0, 240, 255, 0.5);
+      background: rgba(0, 240, 255, 0.14);
+      color: var(--cyan);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
     .btn-sm {
       width: auto;
       padding: 8px 12px;
@@ -260,9 +270,12 @@
     /* ESTOQUE DE KEYS */
     .key-stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
       margin-bottom: 12px;
+    }
+    @media (min-width: 560px) {
+      .key-stats { grid-template-columns: repeat(4, 1fr); }
     }
     .stat-box {
       background: var(--surface);
@@ -271,7 +284,7 @@
       padding: 10px 8px;
       text-align: center;
     }
-    .stat-box .num { font-size: 20px; font-weight: 900; }
+    .stat-box .num { font-size: 18px; font-weight: 900; }
     .stat-box .lbl { font-size: 10px; color: var(--muted); font-weight: 700; text-transform: uppercase; margin-top: 2px; }
     .key-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
     .pill {
@@ -285,6 +298,7 @@
       cursor: pointer;
     }
     .pill.active { background: var(--green); color: #04140b; border-color: var(--green); }
+    .pill[data-kfilter="TESTE"].active { background: var(--cyan); color: #041418; border-color: var(--cyan); }
     .key-item {
       background: #080a10;
       border: 1px solid var(--border);
@@ -292,7 +306,8 @@
       padding: 12px;
       margin-bottom: 9px;
     }
-    .key-item.used { opacity: 0.72; border-color: rgba(255, 208, 0, 0.25); }
+    .key-item.used { opacity: 0.78; border-color: rgba(255, 208, 0, 0.25); }
+    .key-item.teste { border-color: rgba(0, 240, 255, 0.35); background: rgba(0, 240, 255, 0.04); }
     .key-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
     .key-prod { font-size: 13px; font-weight: 900; color: var(--text); }
     .key-meta { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
@@ -489,11 +504,15 @@
           </div>
           <div class="stat-box">
             <div class="num" style="color:var(--gold);" id="keysUsedCount">0</div>
-            <div class="lbl">Usadas</div>
+            <div class="lbl">Vendas</div>
           </div>
           <div class="stat-box">
-            <div class="num" id="keysTotalCount">0</div>
-            <div class="lbl">Total</div>
+            <div class="num" style="color:var(--cyan);" id="keysTestCount">0</div>
+            <div class="lbl">Testes (Bolso)</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" style="color:var(--cyan);" id="keysTestCost">R$ 0,00</div>
+            <div class="lbl">Gasto em Testes</div>
           </div>
         </div>
 
@@ -509,7 +528,7 @@
             </select>
           </div>
 
-          <div class="row-2">
+          <div class="row-3">
             <div class="form-group">
               <label>Plano / Duração</label>
               <select id="keyPlanSelect" class="form-control">
@@ -525,7 +544,11 @@
               </select>
             </div>
             <div class="form-group">
-              <label>Lote / IP / Fornecedor</label>
+              <label>Custo/unid (R$)</label>
+              <input type="number" inputmode="decimal" step="0.01" min="0" id="keyCostInput" class="form-control" placeholder="0.00" />
+            </div>
+            <div class="form-group">
+              <label>Lote / IP</label>
               <input type="text" id="keyBatchInput" class="form-control" placeholder="Ex: LOTE-IP1" />
             </div>
           </div>
@@ -544,7 +567,8 @@
 
           <div class="key-pills">
             <button type="button" class="pill active" data-kfilter="DISPONIVEL">Disponíveis</button>
-            <button type="button" class="pill" data-kfilter="USADA">Usadas</button>
+            <button type="button" class="pill" data-kfilter="TESTE">🧪 Testes</button>
+            <button type="button" class="pill" data-kfilter="USADA">Vendas</button>
             <button type="button" class="pill" data-kfilter="TODAS">Todas</button>
           </div>
 
@@ -552,7 +576,7 @@
             <select id="keyFilterProd" class="form-control">
               <option value="TODOS">Todos os Produtos</option>
             </select>
-            <input type="text" id="keySearchInput" class="form-control" placeholder="Buscar key/IP..." />
+            <input type="text" id="keySearchInput" class="form-control" placeholder="Buscar key/IP/cliente..." />
           </div>
 
           <div id="keysList"></div>
@@ -671,6 +695,8 @@
     let currentImgData = "";
     let prodPromoActive = false;
     let anuncioActive = false;
+
+    const fmtBRL = (v) => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
     function showToast(text) {
       const t = document.getElementById("toast");
@@ -893,12 +919,27 @@
       showToast("Produto excluído");
     }
 
-    // ============== ESTOQUE DE KEYS ==============
+    // ============== ESTOQUE DE KEYS (COM CHAVE TESTE) ==============
+    async function copyToClipboard(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const tmp = document.createElement("textarea");
+        tmp.value = text;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        tmp.remove();
+      }
+    }
+
     async function saveKeysBatch() {
       const msg = document.getElementById("keysSaveMsg");
       const product = document.getElementById("keyProdSelect").value;
       const plan = document.getElementById("keyPlanSelect").value;
       const batchIp = document.getElementById("keyBatchInput").value.trim() || "SEM-LOTE";
+      const costRaw = String(document.getElementById("keyCostInput").value || "0").replace(",", ".");
+      const costBrl = Math.max(0, parseFloat(costRaw) || 0);
       const lines = document.getElementById("keysTextarea").value
         .split(/\r?\n/)
         .map(l => l.trim())
@@ -915,9 +956,12 @@
             plan,
             batchIp,
             keyValue,
+            costBrl,
+            deliveryType: null,
             status: "DISPONIVEL",
             createdAt: now,
-            usedAt: null
+            usedAt: null,
+            testCustomer: ""
           })
         ));
         document.getElementById("keysTextarea").value = "";
@@ -931,27 +975,56 @@
     }
 
     async function copyAndMarkUsed(id, keyValue) {
-      try {
-        await navigator.clipboard.writeText(keyValue);
-      } catch {
-        const tmp = document.createElement("textarea");
-        tmp.value = keyValue;
-        document.body.appendChild(tmp);
-        tmp.select();
-        document.execCommand("copy");
-        tmp.remove();
-      }
+      await copyToClipboard(keyValue);
       await update(ref(db, "key_stock/" + id), {
         status: "USADA",
+        deliveryType: "VENDA",
         usedAt: Date.now()
       });
-      showToast("📋 Key copiada e marcada como USADA!");
+      showToast("📋 Key copiada e marcada como VENDA!");
+    }
+
+    async function copyAndMarkTest(id, item) {
+      const currentCost = Number(item.costBrl || 0);
+      const costInput = prompt("Custo que saiu do seu bolso (R$):", currentCost.toFixed(2));
+      if (costInput === null) return;
+      const parsedCost = Math.max(0, parseFloat(String(costInput).replace(",", ".")) || 0);
+      const customer = prompt("Cliente / WhatsApp (opcional):", item.testCustomer || "") || "";
+
+      await copyToClipboard(item.keyValue);
+      await update(ref(db, "key_stock/" + id), {
+        status: "TESTE",
+        deliveryType: "TESTE",
+        costBrl: parsedCost,
+        testCustomer: customer.trim(),
+        usedAt: Date.now(),
+        revenueBrl: 0
+      });
+      showToast("🧪 Key copiada como TESTE (saiu do bolso)!");
+    }
+
+    async function convertTestToSale(id) {
+      const saleInput = prompt("Cliente comprou! Valor pago na venda (R$):", "15.00");
+      if (saleInput === null) return;
+      const parsedSale = Math.max(0, parseFloat(String(saleInput).replace(",", ".")) || 0);
+
+      await update(ref(db, "key_stock/" + id), {
+        status: "USADA",
+        deliveryType: "VENDA",
+        convertedFromTrial: true,
+        revenueBrl: parsedSale,
+        convertedAt: Date.now()
+      });
+      showToast("💰 Teste convertido em VENDA!");
     }
 
     async function revertKeyToFree(id) {
       await update(ref(db, "key_stock/" + id), {
         status: "DISPONIVEL",
-        usedAt: null
+        deliveryType: null,
+        usedAt: null,
+        convertedFromTrial: false,
+        revenueBrl: null
       });
       showToast("↩️ Key revertida para DISPONÍVEL!");
     }
@@ -965,9 +1038,13 @@
     function renderKeysList() {
       const freeCount = KEYS.filter(k => k.status === "DISPONIVEL").length;
       const usedCount = KEYS.filter(k => k.status === "USADA").length;
+      const testKeys = KEYS.filter(k => k.status === "TESTE");
+      const testCostTotal = testKeys.reduce((sum, k) => sum + Number(k.costBrl || 0), 0);
+
       document.getElementById("keysFreeCount").innerText = freeCount;
       document.getElementById("keysUsedCount").innerText = usedCount;
-      document.getElementById("keysTotalCount").innerText = KEYS.length;
+      document.getElementById("keysTestCount").innerText = testKeys.length;
+      document.getElementById("keysTestCost").innerText = fmtBRL(testCostTotal);
 
       const prodFilter = document.getElementById("keyFilterProd").value;
       const search = document.getElementById("keySearchInput").value.trim().toLowerCase();
@@ -977,7 +1054,7 @@
         if (keyStatusFilter !== "TODAS" && k.status !== keyStatusFilter) return false;
         if (prodFilter !== "TODOS" && k.product !== prodFilter) return false;
         if (search) {
-          const hay = `${k.keyValue} ${k.batchIp} ${k.product} ${k.plan}`.toLowerCase();
+          const hay = `${k.keyValue} ${k.batchIp} ${k.product} ${k.plan} ${k.testCustomer || ""}`.toLowerCase();
           if (!hay.includes(search)) return false;
         }
         return true;
@@ -990,17 +1067,31 @@
 
       wrap.innerHTML = list.map(k => {
         const isUsed = k.status === "USADA";
+        const isTest = k.status === "TESTE";
+        const pillClass = isTest ? "st-teste" : isUsed ? "st-manutencao" : "st-online";
+        const pillText = isTest ? "🧪 TESTE (BOLSO)" : isUsed ? (k.convertedFromTrial ? "VENDA (EX-TESTE)" : "VENDA") : "LIVRE";
+        const costInfo = Number(k.costBrl || 0) > 0 ? ` • Custo: <strong>${fmtBRL(k.costBrl)}</strong>` : "";
+        const customerInfo = k.testCustomer ? ` • Cliente: <strong>${escapeHtml(k.testCustomer)}</strong>` : "";
+
         return `
-          <div class="key-item ${isUsed ? "used" : ""}">
+          <div class="key-item ${isUsed ? "used" : ""} ${isTest ? "teste" : ""}">
             <div class="key-top">
               <div class="key-prod">${escapeHtml(k.product)} • ${escapeHtml(k.plan)}</div>
-              <span class="status-pill ${isUsed ? "st-manutencao" : "st-online"}">${isUsed ? "USADA" : "LIVRE"}</span>
+              <span class="status-pill ${pillClass}">${pillText}</span>
             </div>
-            <div class="key-meta">Lote/IP: <strong>${escapeHtml(k.batchIp || "SEM-LOTE")}</strong></div>
+            <div class="key-meta">Lote/IP: <strong>${escapeHtml(k.batchIp || "SEM-LOTE")}</strong>${costInfo}${customerInfo}</div>
             <div class="key-code">${escapeHtml(k.keyValue)}</div>
             <div class="key-actions">
-              ${!isUsed
-                ? `<button type="button" class="btn-green btn-sm" data-kcopy="${k.id}">📋 Copiar e Dar Baixa</button>`
+              ${k.status === "DISPONIVEL"
+                ? `
+                  <button type="button" class="btn-green btn-sm" data-kcopy="${k.id}">📋 Copiar (Venda)</button>
+                  <button type="button" class="btn-cyan" data-ktest="${k.id}">🧪 Enviar como TESTE</button>
+                `
+                : isTest
+                ? `
+                  <button type="button" class="btn-green btn-sm" data-kconvert="${k.id}">💰 Virar Venda</button>
+                  <button type="button" class="btn-revert" data-krevert="${k.id}">↩️ Reverter p/ Livre</button>
+                `
                 : `<button type="button" class="btn-revert" data-krevert="${k.id}">↩️ Reverter p/ Livre</button>`
               }
               <button type="button" class="btn-danger" data-kdel="${k.id}">Excluir</button>
@@ -1013,6 +1104,11 @@
         const item = KEYS.find(x => x.id === b.dataset.kcopy);
         if (item) copyAndMarkUsed(item.id, item.keyValue);
       }));
+      wrap.querySelectorAll("[data-ktest]").forEach(b => b.addEventListener("click", () => {
+        const item = KEYS.find(x => x.id === b.dataset.ktest);
+        if (item) copyAndMarkTest(item.id, item);
+      }));
+      wrap.querySelectorAll("[data-kconvert]").forEach(b => b.addEventListener("click", () => convertTestToSale(b.dataset.kconvert)));
       wrap.querySelectorAll("[data-krevert]").forEach(b => b.addEventListener("click", () => revertKeyToFree(b.dataset.krevert)));
       wrap.querySelectorAll("[data-kdel]").forEach(b => b.addEventListener("click", () => deleteKeyItem(b.dataset.kdel)));
     }
