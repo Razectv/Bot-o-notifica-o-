@@ -69,31 +69,19 @@
 
     .container { max-width: 920px; margin: 0 auto; padding: 14px 12px; }
 
-    .login-card {
-      max-width: 380px;
-      margin: 60px auto;
-      background: var(--surface);
-      border: 1px solid rgba(255, 138, 0, 0.4);
-      border-radius: 18px;
-      padding: 24px 18px;
-      text-align: center;
-    }
-    .login-card h2 { font-size: 19px; font-weight: 900; color: var(--gold); margin-bottom: 6px; }
-    .login-card p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
-
     .tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
       margin-bottom: 16px;
     }
     .tab-btn {
-      padding: 10px 4px;
+      padding: 10px 2px;
       border-radius: 11px;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--muted);
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -157,6 +145,24 @@
     }
     .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
 
+    .btn-green {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: none;
+      background: var(--green);
+      color: #04140b;
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-sm {
+      width: auto;
+      padding: 8px 12px;
+      font-size: 11.5px;
+      border-radius: 9px;
+    }
+
     .btn-secondary {
       padding: 9px 12px;
       border-radius: 10px;
@@ -164,6 +170,16 @@
       background: var(--surface-2);
       color: var(--text);
       font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-revert {
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--gold);
+      background: rgba(255, 208, 0, 0.14);
+      color: var(--gold);
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -241,6 +257,58 @@
     .on { background: rgba(0,255,136,0.16); color: var(--green); border: 1px solid rgba(0,255,136,0.45); }
     .off { background: rgba(255,71,87,0.16); color: var(--red); border: 1px solid rgba(255,71,87,0.45); }
 
+    /* ESTOQUE DE KEYS */
+    .key-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .stat-box .num { font-size: 20px; font-weight: 900; }
+    .stat-box .lbl { font-size: 10px; color: var(--muted); font-weight: 700; text-transform: uppercase; margin-top: 2px; }
+    .key-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #080a10;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pill.active { background: var(--green); color: #04140b; border-color: var(--green); }
+    .key-item {
+      background: #080a10;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 9px;
+    }
+    .key-item.used { opacity: 0.72; border-color: rgba(255, 208, 0, 0.25); }
+    .key-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .key-prod { font-size: 13px; font-weight: 900; color: var(--text); }
+    .key-meta { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+    .key-code {
+      background: var(--surface);
+      border: 1px dashed #2e374d;
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      color: #fff;
+      word-break: break-all;
+      margin-bottom: 10px;
+    }
+    .key-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
     .msg { font-size: 12px; font-weight: 700; margin-top: 8px; min-height: 16px; white-space: pre-line; }
     .msg.ok { color: var(--green); }
     .msg.err { color: var(--red); }
@@ -278,28 +346,16 @@
         <span id="dbStatus">Conectando...</span>
       </div>
     </div>
-    <button class="btn-secondary" id="logoutBtn" style="display:none;">Sair</button>
   </header>
 
   <main class="container">
-    <!-- LOGIN -->
-    <section class="login-card" id="loginView">
-      <h2>🔐 Painel Admin</h2>
-      <p>Digite seu PIN para gerenciar produtos, downloads, fotos e anúncios.</p>
-      <div class="form-group">
-        <input type="password" inputmode="numeric" id="pinInput" class="form-control" placeholder="••••••" maxlength="12" style="text-align:center; letter-spacing:4px;" />
-      </div>
-      <button class="btn-primary" id="loginBtn">Entrar no Painel</button>
-      <div class="msg err" id="loginError"></div>
-    </section>
-
-    <!-- PAINEL -->
-    <section id="adminView" style="display:none;">
+    <section id="adminView">
       <div class="tabs">
         <button class="tab-btn active" data-tab="produtos">📦 Loja</button>
         <button class="tab-btn" data-tab="novo">➕ Item</button>
-        <button class="tab-btn" data-tab="downloads">📥 Downloads</button>
-        <button class="tab-btn" data-tab="anuncio">📢 Anúncio</button>
+        <button class="tab-btn" data-tab="keys">🔑 Keys</button>
+        <button class="tab-btn" data-tab="downloads">📥 Links</button>
+        <button class="tab-btn" data-tab="anuncio">📢 Aviso</button>
       </div>
 
       <!-- ABA 1: PRODUTOS -->
@@ -424,7 +480,86 @@
         </div>
       </div>
 
-      <!-- ABA 3: DOWNLOADS POR LINK (DRIVE / HOSPEDAGEM) -->
+      <!-- ABA 3: ESTOQUE DE KEYS -->
+      <div class="panel-section" id="tab-keys">
+        <div class="key-stats">
+          <div class="stat-box">
+            <div class="num" style="color:var(--green);" id="keysFreeCount">0</div>
+            <div class="lbl">Disponíveis</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" style="color:var(--gold);" id="keysUsedCount">0</div>
+            <div class="lbl">Usadas</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" id="keysTotalCount">0</div>
+            <div class="lbl">Total</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>🔑 Registrar Novas Keys</span>
+          </div>
+
+          <div class="form-group">
+            <label>Produto da Loja (puxado automático)</label>
+            <select id="keyProdSelect" class="form-control">
+              <option value="">Carregando produtos...</option>
+            </select>
+          </div>
+
+          <div class="row-2">
+            <div class="form-group">
+              <label>Plano / Duração</label>
+              <select id="keyPlanSelect" class="form-control">
+                <option value="3H">3 Horas</option>
+                <option value="5H">5 Horas</option>
+                <option value="1D" selected>1 Dia</option>
+                <option value="3D">3 Dias</option>
+                <option value="5D">5 Dias</option>
+                <option value="7D">7 Dias</option>
+                <option value="10D">10 Dias</option>
+                <option value="30D">30 Dias</option>
+                <option value="ANUAL">Anual / Permanente</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Lote / IP / Fornecedor</label>
+              <input type="text" id="keyBatchInput" class="form-control" placeholder="Ex: LOTE-IP1" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Cole as Keys (1 por linha)</label>
+            <textarea id="keysTextarea" class="form-control" style="min-height:92px;" placeholder="KEY-AAAA-1111&#10;KEY-BBBB-2222&#10;KEY-CCCC-3333"></textarea>
+          </div>
+
+          <button type="button" class="btn-green" id="saveKeysBtn">+ Salvar Keys no Estoque</button>
+          <div class="msg" id="keysSaveMsg"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>📋 Minhas Keys</span></div>
+
+          <div class="key-pills">
+            <button type="button" class="pill active" data-kfilter="DISPONIVEL">Disponíveis</button>
+            <button type="button" class="pill" data-kfilter="USADA">Usadas</button>
+            <button type="button" class="pill" data-kfilter="TODAS">Todas</button>
+          </div>
+
+          <div class="row-2" style="margin-bottom:10px;">
+            <select id="keyFilterProd" class="form-control">
+              <option value="TODOS">Todos os Produtos</option>
+            </select>
+            <input type="text" id="keySearchInput" class="form-control" placeholder="Buscar key/IP..." />
+          </div>
+
+          <div id="keysList"></div>
+        </div>
+      </div>
+
+      <!-- ABA 4: DOWNLOADS POR LINK (DRIVE / HOSPEDAGEM) -->
       <div class="panel-section" id="tab-downloads">
         <div class="card">
           <div class="card-title">
@@ -471,7 +606,7 @@
         <div id="downloadsList"></div>
       </div>
 
-      <!-- ABA 4: ANÚNCIO -->
+      <!-- ABA 5: ANÚNCIO -->
       <div class="panel-section" id="tab-anuncio">
         <div class="card">
           <div class="card-title">
@@ -509,9 +644,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getDatabase, ref, set, remove, onValue } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
-
-    const ADMIN_PIN = "260619";
+    import { getDatabase, ref, set, update, remove, push, onValue } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyD4rUtYNR3gfZJtED8fbNTtKWgugM04y0Q",
@@ -529,9 +662,12 @@
     const lojaRef = ref(db, "loja");
     const anuncioRef = ref(db, "anuncio");
     const downloadsRef = ref(db, "downloads");
+    const keysRef = ref(db, "key_stock");
 
     let PRODUCTS = [];
     let DOWNLOADS = [];
+    let KEYS = [];
+    let keyStatusFilter = "DISPONIVEL";
     let currentImgData = "";
     let prodPromoActive = false;
     let anuncioActive = false;
@@ -556,12 +692,20 @@
       return "FREE FIRE";
     }
 
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function switchTab(name) {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
       document.querySelectorAll(".panel-section").forEach(s => s.classList.toggle("active", s.id === "tab-" + name));
     }
 
-    // PRODUTOS
+    // ============== PRODUTOS ==============
     function setImgPreview(src) {
       currentImgData = src || "";
       const box = document.getElementById("imgPreview");
@@ -590,6 +734,26 @@
       });
     }
 
+    function populateKeyProductSelects() {
+      const sel = document.getElementById("keyProdSelect");
+      const filterSel = document.getElementById("keyFilterProd");
+      const prevSel = sel.value;
+      const prevFilter = filterSel.value;
+
+      if (!PRODUCTS.length) {
+        sel.innerHTML = `<option value="Proxy External">Proxy External</option><option value="GBox iOS">GBox iOS</option>`;
+        filterSel.innerHTML = `<option value="TODOS">Todos os Produtos</option>`;
+        return;
+      }
+
+      sel.innerHTML = PRODUCTS.map(p => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)} (${escapeHtml(p.platformLabel)})</option>`).join("");
+      filterSel.innerHTML = `<option value="TODOS">Todos os Produtos</option>` +
+        PRODUCTS.map(p => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`).join("");
+
+      if (prevSel && [...sel.options].some(o => o.value === prevSel)) sel.value = prevSel;
+      if (prevFilter && [...filterSel.options].some(o => o.value === prevFilter)) filterSel.value = prevFilter;
+    }
+
     function renderProductsList() {
       const q = document.getElementById("filterInput").value.toLowerCase().trim();
       const wrap = document.getElementById("productsList");
@@ -601,13 +765,13 @@
       wrap.innerHTML = list.map(p => {
         const st = p.status || (p.online === false ? "offline" : "online");
         const stText = st === "manutencao" ? "MANUTENÇÃO" : st === "teste" ? "EM TESTE" : st === "offline" ? "OFFLINE" : "ONLINE";
-        const thumb = p.image ? `<img src="${p.image}" alt="${p.name}" />` : `SEM<br>FOTO`;
+        const thumb = p.image ? `<img src="${p.image}" alt="${escapeHtml(p.name)}" />` : `SEM<br>FOTO`;
         return `
           <div class="prod-item">
             <div class="prod-thumb">${thumb}</div>
             <div class="prod-info">
-              <strong>${p.name}</strong>
-              <small>${p.platformLabel} • ${Number(p.keysStock ?? 0)} keys</small>
+              <strong>${escapeHtml(p.name)}</strong>
+              <small>${escapeHtml(p.platformLabel)} • ${Number(p.keysStock ?? 0)} keys</small>
               <span class="status-pill st-${st}">${stText}</span>
             </div>
             <div style="display:flex; flex-direction:column; gap:6px;">
@@ -729,7 +893,131 @@
       showToast("Produto excluído");
     }
 
-    // DOWNLOADS
+    // ============== ESTOQUE DE KEYS ==============
+    async function saveKeysBatch() {
+      const msg = document.getElementById("keysSaveMsg");
+      const product = document.getElementById("keyProdSelect").value;
+      const plan = document.getElementById("keyPlanSelect").value;
+      const batchIp = document.getElementById("keyBatchInput").value.trim() || "SEM-LOTE";
+      const lines = document.getElementById("keysTextarea").value
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .filter(Boolean);
+
+      if (!product) { msg.className = "msg err"; msg.innerText = "Selecione um produto."; return; }
+      if (!lines.length) { msg.className = "msg err"; msg.innerText = "Cole pelo menos 1 key."; return; }
+
+      try {
+        const now = Date.now();
+        await Promise.all(lines.map(keyValue =>
+          push(keysRef, {
+            product,
+            plan,
+            batchIp,
+            keyValue,
+            status: "DISPONIVEL",
+            createdAt: now,
+            usedAt: null
+          })
+        ));
+        document.getElementById("keysTextarea").value = "";
+        msg.className = "msg ok";
+        msg.innerText = `✓ ${lines.length} key(s) adicionada(s)!`;
+        showToast(`✓ ${lines.length} key(s) salva(s)!`);
+      } catch (e) {
+        msg.className = "msg err";
+        msg.innerText = "Erro: " + e.message;
+      }
+    }
+
+    async function copyAndMarkUsed(id, keyValue) {
+      try {
+        await navigator.clipboard.writeText(keyValue);
+      } catch {
+        const tmp = document.createElement("textarea");
+        tmp.value = keyValue;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        tmp.remove();
+      }
+      await update(ref(db, "key_stock/" + id), {
+        status: "USADA",
+        usedAt: Date.now()
+      });
+      showToast("📋 Key copiada e marcada como USADA!");
+    }
+
+    async function revertKeyToFree(id) {
+      await update(ref(db, "key_stock/" + id), {
+        status: "DISPONIVEL",
+        usedAt: null
+      });
+      showToast("↩️ Key revertida para DISPONÍVEL!");
+    }
+
+    async function deleteKeyItem(id) {
+      if (!confirm("Apagar esta key do estoque?")) return;
+      await remove(ref(db, "key_stock/" + id));
+      showToast("Key removida");
+    }
+
+    function renderKeysList() {
+      const freeCount = KEYS.filter(k => k.status === "DISPONIVEL").length;
+      const usedCount = KEYS.filter(k => k.status === "USADA").length;
+      document.getElementById("keysFreeCount").innerText = freeCount;
+      document.getElementById("keysUsedCount").innerText = usedCount;
+      document.getElementById("keysTotalCount").innerText = KEYS.length;
+
+      const prodFilter = document.getElementById("keyFilterProd").value;
+      const search = document.getElementById("keySearchInput").value.trim().toLowerCase();
+      const wrap = document.getElementById("keysList");
+
+      const list = KEYS.filter(k => {
+        if (keyStatusFilter !== "TODAS" && k.status !== keyStatusFilter) return false;
+        if (prodFilter !== "TODOS" && k.product !== prodFilter) return false;
+        if (search) {
+          const hay = `${k.keyValue} ${k.batchIp} ${k.product} ${k.plan}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      if (!list.length) {
+        wrap.innerHTML = `<p style="color:var(--muted); text-align:center; padding:18px 0; font-size:12.5px;">Nenhuma key nesse filtro.</p>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map(k => {
+        const isUsed = k.status === "USADA";
+        return `
+          <div class="key-item ${isUsed ? "used" : ""}">
+            <div class="key-top">
+              <div class="key-prod">${escapeHtml(k.product)} • ${escapeHtml(k.plan)}</div>
+              <span class="status-pill ${isUsed ? "st-manutencao" : "st-online"}">${isUsed ? "USADA" : "LIVRE"}</span>
+            </div>
+            <div class="key-meta">Lote/IP: <strong>${escapeHtml(k.batchIp || "SEM-LOTE")}</strong></div>
+            <div class="key-code">${escapeHtml(k.keyValue)}</div>
+            <div class="key-actions">
+              ${!isUsed
+                ? `<button type="button" class="btn-green btn-sm" data-kcopy="${k.id}">📋 Copiar e Dar Baixa</button>`
+                : `<button type="button" class="btn-revert" data-krevert="${k.id}">↩️ Reverter p/ Livre</button>`
+              }
+              <button type="button" class="btn-danger" data-kdel="${k.id}">Excluir</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      wrap.querySelectorAll("[data-kcopy]").forEach(b => b.addEventListener("click", () => {
+        const item = KEYS.find(x => x.id === b.dataset.kcopy);
+        if (item) copyAndMarkUsed(item.id, item.keyValue);
+      }));
+      wrap.querySelectorAll("[data-krevert]").forEach(b => b.addEventListener("click", () => revertKeyToFree(b.dataset.krevert)));
+      wrap.querySelectorAll("[data-kdel]").forEach(b => b.addEventListener("click", () => deleteKeyItem(b.dataset.kdel)));
+    }
+
+    // ============== DOWNLOADS ==============
     function resetDlForm() {
       document.getElementById("dlFormHeading").innerText = "📥 Adicionar Painel para Download";
       document.getElementById("dlId").value = "";
@@ -751,8 +1039,8 @@
         <div class="prod-item">
           <div class="prod-thumb" style="color:var(--cyan);">LINK</div>
           <div class="prod-info">
-            <strong>${d.name}</strong>
-            <small>${getPlatformLabel(d.platform)} ${d.version ? "• v" + d.version : ""}<br>${d.url || ""}</small>
+            <strong>${escapeHtml(d.name)}</strong>
+            <small>${getPlatformLabel(d.platform)} ${d.version ? "• v" + escapeHtml(d.version) : ""}<br>${escapeHtml(d.url || "")}</small>
           </div>
           <div style="display:flex; flex-direction:column; gap:6px;">
             <button class="btn-secondary" data-dledit="${d.id}">Editar</button>
@@ -810,7 +1098,7 @@
       }
     }
 
-    // ANÚNCIO
+    // ============== ANÚNCIO ==============
     async function saveAnuncio() {
       const msg = document.getElementById("anuncioSaveMsg");
       await set(anuncioRef, {
@@ -826,28 +1114,21 @@
       showToast("✓ Anúncio salvo!");
     }
 
-    // EVENTOS
-    document.getElementById("loginBtn").addEventListener("click", () => {
-      if (document.getElementById("pinInput").value.trim() !== ADMIN_PIN) {
-        document.getElementById("loginError").innerText = "PIN incorreto.";
-        return;
-      }
-      document.getElementById("loginView").style.display = "none";
-      document.getElementById("adminView").style.display = "block";
-      document.getElementById("logoutBtn").style.display = "inline-block";
-    });
-
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      document.getElementById("pinInput").value = "";
-      document.getElementById("adminView").style.display = "none";
-      document.getElementById("logoutBtn").style.display = "none";
-      document.getElementById("loginView").style.display = "block";
-    });
-
+    // ============== EVENTOS ==============
     document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
     document.getElementById("filterInput").addEventListener("input", renderProductsList);
     document.getElementById("resetFormBtn").addEventListener("click", resetForm);
     document.getElementById("saveProductBtn").addEventListener("click", saveProduct);
+    document.getElementById("saveKeysBtn").addEventListener("click", saveKeysBatch);
+    document.getElementById("keyFilterProd").addEventListener("change", renderKeysList);
+    document.getElementById("keySearchInput").addEventListener("input", renderKeysList);
+    document.querySelectorAll("[data-kfilter]").forEach(p => p.addEventListener("click", () => {
+      keyStatusFilter = p.dataset.kfilter;
+      document.querySelectorAll("[data-kfilter]").forEach(x => x.classList.remove("active"));
+      p.classList.add("active");
+      renderKeysList();
+    }));
+
     document.getElementById("resetDlBtn").addEventListener("click", resetDlForm);
     document.getElementById("saveDownloadBtn").addEventListener("click", saveDownloadRecord);
     document.getElementById("saveAnuncioBtn").addEventListener("click", saveAnuncio);
@@ -874,14 +1155,23 @@
       setImgPreview("");
     });
 
-    // FIREBASE
+    // ============== FIREBASE LISTENERS ==============
     onValue(lojaRef, (snap) => {
       const raw = snap.val();
       const list = raw ? (Array.isArray(raw) ? raw.filter(Boolean) : Object.values(raw)) : [];
       list.sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
       PRODUCTS = list;
       renderProductsList();
+      populateKeyProductSelects();
       document.getElementById("dbStatus").innerText = "Online • Sincronizado";
+    });
+
+    onValue(keysRef, (snap) => {
+      const raw = snap.val();
+      const list = raw ? Object.entries(raw).map(([id, val]) => ({ id, ...val })) : [];
+      list.sort((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0));
+      KEYS = list;
+      renderKeysList();
     });
 
     onValue(downloadsRef, (snap) => {
