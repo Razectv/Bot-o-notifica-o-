@@ -275,7 +275,7 @@
       margin-bottom: 12px;
     }
     @media (min-width: 560px) {
-      .key-stats { grid-template-columns: repeat(4, 1fr); }
+      .key-stats { grid-template-columns: repeat(3, 1fr); }
     }
     .stat-box {
       background: var(--surface);
@@ -284,7 +284,7 @@
       padding: 10px 8px;
       text-align: center;
     }
-    .stat-box .num { font-size: 18px; font-weight: 900; }
+    .stat-box .num { font-size: 17px; font-weight: 900; }
     .stat-box .lbl { font-size: 10px; color: var(--muted); font-weight: 700; text-transform: uppercase; margin-top: 2px; }
     .key-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
     .pill {
@@ -306,7 +306,7 @@
       padding: 12px;
       margin-bottom: 9px;
     }
-    .key-item.used { opacity: 0.78; border-color: rgba(255, 208, 0, 0.25); }
+    .key-item.used { opacity: 0.85; border-color: rgba(255, 208, 0, 0.25); }
     .key-item.teste { border-color: rgba(0, 240, 255, 0.35); background: rgba(0, 240, 255, 0.04); }
     .key-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
     .key-prod { font-size: 13px; font-weight: 900; color: var(--text); }
@@ -327,6 +327,8 @@
     .msg { font-size: 12px; font-weight: 700; margin-top: 8px; min-height: 16px; white-space: pre-line; }
     .msg.ok { color: var(--green); }
     .msg.err { color: var(--red); }
+    .helper-note { font-size: 11px; color: var(--muted); margin-top: -4px; margin-bottom: 10px; line-height: 1.45; }
+    .helper-note a { color: var(--cyan); text-decoration: none; font-weight: 700; }
 
     .toast {
       position: fixed;
@@ -514,6 +516,14 @@
             <div class="num" style="color:var(--cyan);" id="keysTestCost">R$ 0,00</div>
             <div class="lbl">Gasto em Testes</div>
           </div>
+          <div class="stat-box">
+            <div class="num" style="color:var(--gold);" id="keysRevenueTotal">R$ 0,00</div>
+            <div class="lbl">Faturado (Vendas)</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" style="color:var(--green);" id="keysNetProfit">R$ 0,00</div>
+            <div class="lbl">Lucro Líquido</div>
+          </div>
         </div>
 
         <div class="card">
@@ -522,7 +532,7 @@
           </div>
 
           <div class="form-group">
-            <label>Produto da Loja (puxado automático)</label>
+            <label>Produto da Loja (puxado automático + catálogo revenda)</label>
             <select id="keyProdSelect" class="form-control">
               <option value="">Carregando produtos...</option>
             </select>
@@ -532,6 +542,7 @@
             <div class="form-group">
               <label>Plano / Duração</label>
               <select id="keyPlanSelect" class="form-control">
+                <option value="1H">1 Hora</option>
                 <option value="3H">3 Horas</option>
                 <option value="5H">5 Horas</option>
                 <option value="1D" selected>1 Dia</option>
@@ -539,8 +550,10 @@
                 <option value="5D">5 Dias</option>
                 <option value="7D">7 Dias</option>
                 <option value="10D">10 Dias</option>
+                <option value="15D">15 Dias</option>
                 <option value="30D">30 Dias</option>
-                <option value="ANUAL">Anual / Permanente</option>
+                <option value="PERM">Permanente</option>
+                <option value="ANUAL">Anual</option>
               </select>
             </div>
             <div class="form-group">
@@ -548,10 +561,11 @@
               <input type="number" inputmode="decimal" step="0.01" min="0" id="keyCostInput" class="form-control" placeholder="0.00" />
             </div>
             <div class="form-group">
-              <label>Lote / IP</label>
+              <label>Lote / Cupom</label>
               <input type="text" id="keyBatchInput" class="form-control" placeholder="Ex: LOTE-IP1" />
             </div>
           </div>
+          <div class="helper-note" id="creditCostNote">Base revenda: 1 crédito = R$ 5,00 (ajuste o custo se precisar).</div>
 
           <div class="form-group">
             <label>Cole as Keys (1 por linha)</label>
@@ -576,7 +590,7 @@
             <select id="keyFilterProd" class="form-control">
               <option value="TODOS">Todos os Produtos</option>
             </select>
-            <input type="text" id="keySearchInput" class="form-control" placeholder="Buscar key/IP/cliente..." />
+            <input type="text" id="keySearchInput" class="form-control" placeholder="Buscar key/cupom/cliente..." />
           </div>
 
           <div id="keysList"></div>
@@ -620,7 +634,7 @@
 
           <div class="form-group">
             <label>Descrição curta (opcional)</label>
-            <textarea id="dlDesc" class="form-control" style="min-height:60px;" placeholder="Ex: Instale antes de comprar a key. Exige ativação no login."></textarea>
+            <textarea id="dlDesc" class="form-control" style="min-height:60px;" placeholder="Ex: Instale antes de comprar a key."></textarea>
           </div>
 
           <button type="button" class="btn-primary" id="saveDownloadBtn">💾 Publicar Download na Loja</button>
@@ -688,6 +702,53 @@
     const downloadsRef = ref(db, "downloads");
     const keysRef = ref(db, "key_stock");
 
+    const CREDIT_BRL = 5;
+    const RESELLER_CATALOG = [
+      {
+        name: "Amazon External",
+        platform: "ios",
+        platformLabel: "iOS",
+        storeUrl: "https://mrtbypass.nrxx.online",
+        updatesUrl: "https://martins-license.duckdns.org/ipas/",
+        costs: {
+          "3H": 1.50,
+          "5H": 2.50,
+          "1D": 2.95,
+          "3D": 9.00,
+          "7D": 15.00,
+          "15D": 25.00,
+          "30D": 40.00
+        },
+        coupons: {
+          "3H": "TROPAMRT3H",
+          "5H": "TROPAMRT5H",
+          "1D": "TROPAMRT1D",
+          "3D": "TROPAMRT3D",
+          "7D": "TROPAMRT7D",
+          "15D": "TROPAMRT15D",
+          "30D": "TROPAMRT30D"
+        }
+      },
+      {
+        name: "HS iOS External",
+        platform: "ios",
+        platformLabel: "iOS",
+        costs: { "1H": 0.2 * CREDIT_BRL, "1D": 1 * CREDIT_BRL, "7D": 2 * CREDIT_BRL, "30D": 4 * CREDIT_BRL, "PERM": 12 * CREDIT_BRL }
+      },
+      {
+        name: "FFH4X APK Mod (Painel Android)",
+        platform: "android",
+        platformLabel: "ANDROID",
+        costs: { "1H": 0.2 * CREDIT_BRL, "1D": 1 * CREDIT_BRL, "3D": 1.5 * CREDIT_BRL, "7D": 2 * CREDIT_BRL, "15D": 3 * CREDIT_BRL, "30D": 4 * CREDIT_BRL, "PERM": 12 * CREDIT_BRL }
+      },
+      {
+        name: "Proxy Menu",
+        platform: "android",
+        platformLabel: "ANDROID",
+        costs: { "1D": 1.5 * CREDIT_BRL, "7D": 3 * CREDIT_BRL, "30D": 6 * CREDIT_BRL }
+      }
+    ];
+
     let PRODUCTS = [];
     let DOWNLOADS = [];
     let KEYS = [];
@@ -697,6 +758,75 @@
     let anuncioActive = false;
 
     const fmtBRL = (v) => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+    function normalizeName(str) {
+      return String(str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]/g, "");
+    }
+
+    function findCatalogItem(productName) {
+      const target = normalizeName(productName);
+      return RESELLER_CATALOG.find(item => normalizeName(item.name) === target) || null;
+    }
+
+    function getSuggestedCost(productName, plan) {
+      const match = findCatalogItem(productName);
+      if (!match) return null;
+      return match.costs[plan] ?? null;
+    }
+
+    function getSuggestedSalePrice(productName, plan) {
+      const target = normalizeName(productName);
+      const prod = PRODUCTS.find(p => {
+        const pNorm = normalizeName(p.name);
+        return pNorm === target || pNorm.includes(target) || target.includes(pNorm);
+      });
+      if (!prod?.plans?.length) return 15;
+
+      const planNorm = normalizeName(plan);
+      const match = prod.plans.find(pl => {
+        const idNorm = normalizeName(pl.id);
+        const labelNorm = normalizeName(pl.label);
+        if (planNorm === "anual" || planNorm === "perm") return idNorm.includes("anual") || idNorm.includes("perm") || labelNorm.includes("anual") || labelNorm.includes("perm");
+        return idNorm.includes(planNorm) || labelNorm.includes(planNorm);
+      });
+
+      const basePrice = Number(match?.price ?? prod.plans[0]?.price ?? 15);
+      if (prod.promoActive && Number(prod.promoDiscount) > 0) {
+        const disc = Math.min(99, Math.max(0, Number(prod.promoDiscount)));
+        return Number((basePrice * (1 - disc / 100)).toFixed(2));
+      }
+      return basePrice;
+    }
+
+    function syncKeyCostSuggestion() {
+      const productName = document.getElementById("keyProdSelect").value;
+      const plan = document.getElementById("keyPlanSelect").value;
+      const costInput = document.getElementById("keyCostInput");
+      const batchInput = document.getElementById("keyBatchInput");
+      const noteEl = document.getElementById("creditCostNote");
+
+      const match = findCatalogItem(productName);
+      const suggested = match ? (match.costs[plan] ?? null) : null;
+      const coupon = match?.coupons?.[plan] || null;
+      const storeSale = getSuggestedSalePrice(productName, plan);
+
+      if (suggested !== null) {
+        costInput.value = suggested.toFixed(2);
+        if (coupon) {
+          batchInput.value = coupon;
+          noteEl.innerHTML = `${escapeHtml(productName)} (${escapeHtml(plan)}): <strong>${fmtBRL(suggested)}</strong> • Cupom: <strong>${escapeHtml(coupon)}</strong> • Venda loja: <strong>${fmtBRL(storeSale)}</strong><br>Loja: <a href="${match.storeUrl}" target="_blank" rel="noopener noreferrer">mrtbypass.nrxx.online</a> • IPAs: <a href="${match.updatesUrl}" target="_blank" rel="noopener noreferrer">martins-license.duckdns.org/ipas/</a>`;
+        } else {
+          const credits = (suggested / CREDIT_BRL).toFixed(1).replace(".", ",");
+          noteEl.innerText = `${productName} (${plan}): ${credits} crédito(s) = ${fmtBRL(suggested)} • Venda loja: ${fmtBRL(storeSale)}.`;
+        }
+      } else {
+        noteEl.innerText = `Venda loja (${plan}): ${fmtBRL(storeSale)} • Base revenda: 1 crédito = R$ 5,00.`;
+      }
+    }
 
     function showToast(text) {
       const t = document.getElementById("toast");
@@ -766,18 +896,18 @@
       const prevSel = sel.value;
       const prevFilter = filterSel.value;
 
-      if (!PRODUCTS.length) {
-        sel.innerHTML = `<option value="Proxy External">Proxy External</option><option value="GBox iOS">GBox iOS</option>`;
-        filterSel.innerHTML = `<option value="TODOS">Todos os Produtos</option>`;
-        return;
-      }
+      const mergedMap = new Map();
+      RESELLER_CATALOG.forEach(c => mergedMap.set(normalizeName(c.name), { name: c.name, platformLabel: c.platformLabel }));
+      PRODUCTS.forEach(p => mergedMap.set(normalizeName(p.name), { name: p.name, platformLabel: p.platformLabel || getPlatformLabel(p.platform) }));
+      const merged = [...mergedMap.values()];
 
-      sel.innerHTML = PRODUCTS.map(p => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)} (${escapeHtml(p.platformLabel)})</option>`).join("");
+      sel.innerHTML = merged.map(p => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)} (${escapeHtml(p.platformLabel)})</option>`).join("");
       filterSel.innerHTML = `<option value="TODOS">Todos os Produtos</option>` +
-        PRODUCTS.map(p => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`).join("");
+        merged.map(p => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`).join("");
 
       if (prevSel && [...sel.options].some(o => o.value === prevSel)) sel.value = prevSel;
       if (prevFilter && [...filterSel.options].some(o => o.value === prevFilter)) filterSel.value = prevFilter;
+      syncKeyCostSuggestion();
     }
 
     function renderProductsList() {
@@ -919,7 +1049,7 @@
       showToast("Produto excluído");
     }
 
-    // ============== ESTOQUE DE KEYS (COM CHAVE TESTE) ==============
+    // ============== ESTOQUE DE KEYS ==============
     async function copyToClipboard(text) {
       try {
         await navigator.clipboard.writeText(text);
@@ -957,6 +1087,7 @@
             batchIp,
             keyValue,
             costBrl,
+            revenueBrl: 0,
             deliveryType: null,
             status: "DISPONIVEL",
             createdAt: now,
@@ -974,18 +1105,22 @@
       }
     }
 
-    async function copyAndMarkUsed(id, keyValue) {
-      await copyToClipboard(keyValue);
-      await update(ref(db, "key_stock/" + id), {
+    async function copyAndMarkUsed(item) {
+      const salePrice = getSuggestedSalePrice(item.product, item.plan);
+
+      await copyToClipboard(item.keyValue);
+      await update(ref(db, "key_stock/" + item.id), {
         status: "USADA",
         deliveryType: "VENDA",
+        revenueBrl: salePrice,
         usedAt: Date.now()
       });
-      showToast("📋 Key copiada e marcada como VENDA!");
+      showToast(`📋 Key copiada • Venda: ${fmtBRL(salePrice)}`);
     }
 
     async function copyAndMarkTest(id, item) {
-      const currentCost = Number(item.costBrl || 0);
+      const suggested = getSuggestedCost(item.product, item.plan);
+      const currentCost = Number(item.costBrl || suggested || 0);
       const costInput = prompt("Custo que saiu do seu bolso (R$):", currentCost.toFixed(2));
       if (costInput === null) return;
       const parsedCost = Math.max(0, parseFloat(String(costInput).replace(",", ".")) || 0);
@@ -1003,19 +1138,17 @@
       showToast("🧪 Key copiada como TESTE (saiu do bolso)!");
     }
 
-    async function convertTestToSale(id) {
-      const saleInput = prompt("Cliente comprou! Valor pago na venda (R$):", "15.00");
-      if (saleInput === null) return;
-      const parsedSale = Math.max(0, parseFloat(String(saleInput).replace(",", ".")) || 0);
+    async function convertTestToSale(item) {
+      const salePrice = getSuggestedSalePrice(item.product, item.plan);
 
-      await update(ref(db, "key_stock/" + id), {
+      await update(ref(db, "key_stock/" + item.id), {
         status: "USADA",
         deliveryType: "VENDA",
         convertedFromTrial: true,
-        revenueBrl: parsedSale,
+        revenueBrl: salePrice,
         convertedAt: Date.now()
       });
-      showToast("💰 Teste convertido em VENDA!");
+      showToast(`💰 Teste convertido em VENDA (${fmtBRL(salePrice)})!`);
     }
 
     async function revertKeyToFree(id) {
@@ -1024,7 +1157,7 @@
         deliveryType: null,
         usedAt: null,
         convertedFromTrial: false,
-        revenueBrl: null
+        revenueBrl: 0
       });
       showToast("↩️ Key revertida para DISPONÍVEL!");
     }
@@ -1037,14 +1170,23 @@
 
     function renderKeysList() {
       const freeCount = KEYS.filter(k => k.status === "DISPONIVEL").length;
-      const usedCount = KEYS.filter(k => k.status === "USADA").length;
+      const soldKeys = KEYS.filter(k => k.status === "USADA");
       const testKeys = KEYS.filter(k => k.status === "TESTE");
+
       const testCostTotal = testKeys.reduce((sum, k) => sum + Number(k.costBrl || 0), 0);
+      const soldCostTotal = soldKeys.reduce((sum, k) => sum + Number(k.costBrl || 0), 0);
+      const revenueTotal = soldKeys.reduce((sum, k) => sum + Number(k.revenueBrl || 0), 0);
+      const netProfit = revenueTotal - soldCostTotal - testCostTotal;
 
       document.getElementById("keysFreeCount").innerText = freeCount;
-      document.getElementById("keysUsedCount").innerText = usedCount;
+      document.getElementById("keysUsedCount").innerText = soldKeys.length;
       document.getElementById("keysTestCount").innerText = testKeys.length;
       document.getElementById("keysTestCost").innerText = fmtBRL(testCostTotal);
+      document.getElementById("keysRevenueTotal").innerText = fmtBRL(revenueTotal);
+
+      const netEl = document.getElementById("keysNetProfit");
+      netEl.innerText = fmtBRL(netProfit);
+      netEl.style.color = netProfit >= 0 ? "var(--green)" : "var(--red)";
 
       const prodFilter = document.getElementById("keyFilterProd").value;
       const search = document.getElementById("keySearchInput").value.trim().toLowerCase();
@@ -1071,6 +1213,7 @@
         const pillClass = isTest ? "st-teste" : isUsed ? "st-manutencao" : "st-online";
         const pillText = isTest ? "🧪 TESTE (BOLSO)" : isUsed ? (k.convertedFromTrial ? "VENDA (EX-TESTE)" : "VENDA") : "LIVRE";
         const costInfo = Number(k.costBrl || 0) > 0 ? ` • Custo: <strong>${fmtBRL(k.costBrl)}</strong>` : "";
+        const saleInfo = isUsed && Number(k.revenueBrl || 0) > 0 ? ` • Venda: <strong style="color:var(--green);">${fmtBRL(k.revenueBrl)}</strong>` : "";
         const customerInfo = k.testCustomer ? ` • Cliente: <strong>${escapeHtml(k.testCustomer)}</strong>` : "";
 
         return `
@@ -1079,7 +1222,7 @@
               <div class="key-prod">${escapeHtml(k.product)} • ${escapeHtml(k.plan)}</div>
               <span class="status-pill ${pillClass}">${pillText}</span>
             </div>
-            <div class="key-meta">Lote/IP: <strong>${escapeHtml(k.batchIp || "SEM-LOTE")}</strong>${costInfo}${customerInfo}</div>
+            <div class="key-meta">Lote/Cupom: <strong>${escapeHtml(k.batchIp || "SEM-LOTE")}</strong>${costInfo}${saleInfo}${customerInfo}</div>
             <div class="key-code">${escapeHtml(k.keyValue)}</div>
             <div class="key-actions">
               ${k.status === "DISPONIVEL"
@@ -1102,13 +1245,16 @@
 
       wrap.querySelectorAll("[data-kcopy]").forEach(b => b.addEventListener("click", () => {
         const item = KEYS.find(x => x.id === b.dataset.kcopy);
-        if (item) copyAndMarkUsed(item.id, item.keyValue);
+        if (item) copyAndMarkUsed(item);
       }));
       wrap.querySelectorAll("[data-ktest]").forEach(b => b.addEventListener("click", () => {
         const item = KEYS.find(x => x.id === b.dataset.ktest);
         if (item) copyAndMarkTest(item.id, item);
       }));
-      wrap.querySelectorAll("[data-kconvert]").forEach(b => b.addEventListener("click", () => convertTestToSale(b.dataset.kconvert)));
+      wrap.querySelectorAll("[data-kconvert]").forEach(b => b.addEventListener("click", () => {
+        const item = KEYS.find(x => x.id === b.dataset.kconvert);
+        if (item) convertTestToSale(item);
+      }));
       wrap.querySelectorAll("[data-krevert]").forEach(b => b.addEventListener("click", () => revertKeyToFree(b.dataset.krevert)));
       wrap.querySelectorAll("[data-kdel]").forEach(b => b.addEventListener("click", () => deleteKeyItem(b.dataset.kdel)));
     }
@@ -1216,6 +1362,8 @@
     document.getElementById("resetFormBtn").addEventListener("click", resetForm);
     document.getElementById("saveProductBtn").addEventListener("click", saveProduct);
     document.getElementById("saveKeysBtn").addEventListener("click", saveKeysBatch);
+    document.getElementById("keyProdSelect").addEventListener("change", syncKeyCostSuggestion);
+    document.getElementById("keyPlanSelect").addEventListener("change", syncKeyCostSuggestion);
     document.getElementById("keyFilterProd").addEventListener("change", renderKeysList);
     document.getElementById("keySearchInput").addEventListener("input", renderKeysList);
     document.querySelectorAll("[data-kfilter]").forEach(p => p.addEventListener("click", () => {
@@ -1252,6 +1400,8 @@
     });
 
     // ============== FIREBASE LISTENERS ==============
+    populateKeyProductSelects();
+
     onValue(lojaRef, (snap) => {
       const raw = snap.val();
       const list = raw ? (Array.isArray(raw) ? raw.filter(Boolean) : Object.values(raw)) : [];
